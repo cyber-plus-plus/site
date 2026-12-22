@@ -7,6 +7,8 @@ const src = fileURLToPath(new URL('./src', import.meta.url))
 // React API, Preact runtime: same components, ~45 KB less JS to parse on phones.
 // (Types still come from @types/react.)
 export default defineConfig({
+  // GitHub Pages project site: https://cyber-plus-plus.github.io/site/
+  base: '/site/',
   plugins: [react()],
   // Listen on all interfaces so phones on the same LAN can open the dev/preview server.
   server: { host: true },

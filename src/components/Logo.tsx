@@ -13,12 +13,13 @@ interface LogoProps {
 }
 
 export function Logo({ width, className, alt = 'Cyber++', priority = false }: LogoProps) {
+  const base = import.meta.env.BASE_URL
   const height = Math.round((width * 891) / 1744)
   return (
     <img
       className={className}
-      src="/brand/logo-480.webp"
-      srcSet="/brand/logo-240.webp 240w, /brand/logo-480.webp 480w, /brand/logo-960.webp 960w"
+      src={`${base}brand/logo-480.webp`}
+      srcSet={`${base}brand/logo-240.webp 240w, ${base}brand/logo-480.webp 480w, ${base}brand/logo-960.webp 960w`}
       sizes={`${width}px`}
       width={width}
       height={height}

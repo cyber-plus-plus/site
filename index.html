@@ -10,18 +10,18 @@
     />
     <meta name="theme-color" content="#070b14" />
     <meta name="color-scheme" content="dark light" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png" />
-    <link rel="apple-touch-icon" href="/brand/icon-180.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%brand/icon-32.png" />
+    <link rel="apple-touch-icon" href="%BASE_URL%brand/icon-180.png" />
+    <link rel="manifest" href="%BASE_URL%site.webmanifest" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Cyber++" />
     <meta property="og:title" content="Cyber++ — Studio digital" />
     <meta property="og:description" content="Studio digital : sites web, boutiques en ligne, applications mobiles et de bureau, et logiciels sur mesure." />
-    <meta property="og:image" content="/brand/og-image.jpg" />
+    <meta property="og:image" content="%BASE_URL%brand/og-image.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="preload" as="image" href="/brand/logo-240.webp" type="image/webp" />
+    <link rel="preload" as="image" href="%BASE_URL%brand/logo-240.webp" type="image/webp" />
 
     <!--
       Boot: resolve language (?lang → saved → browser → fr) and theme (saved → OS)
@@ -30,6 +30,7 @@
     <script>
       ;(function () {
         var d = document.documentElement
+        var base = '%BASE_URL%'
         var get = function (k) {
           try {
             return localStorage.getItem(k)
@@ -84,8 +85,8 @@
           pl.rel = 'preload'
           pl.as = 'image'
           pl.type = 'image/webp'
-          pl.href = '/visuals/workstation-' + t + '-720.webp'
-          pl.setAttribute('imagesrcset', '/visuals/workstation-' + t + '-720.webp 720w, /visuals/workstation-' + t + '-1280.webp 1280w')
+          pl.href = base + 'visuals/workstation-' + t + '-720.webp'
+          pl.setAttribute('imagesrcset', base + 'visuals/workstation-' + t + '-720.webp 720w, ' + base + 'visuals/workstation-' + t + '-1280.webp 1280w')
           pl.setAttribute('imagesizes', '(min-width: 1024px) 50vw, 92vw')
           pl.setAttribute('fetchpriority', 'high')
           document.head.appendChild(pl)
@@ -98,8 +99,8 @@
         "@type": "LocalBusiness",
         "name": "Cyber++",
         "description": "Digital studio: websites, online stores, mobile and desktop applications, and custom software.",
-        "logo": "/brand/logo-960.webp",
-        "image": "/brand/og-image.jpg"
+        "logo": "%BASE_URL%brand/logo-960.webp",
+        "image": "%BASE_URL%brand/og-image.jpg"
       }
     </script>
   </head>
@@ -107,7 +108,7 @@
     <div id="root"></div>
     <noscript>
       <div style="padding: 2rem; font-family: system-ui, sans-serif; text-align: center">
-        <img src="/brand/logo-480.png" width="240" height="123" alt="Cyber++" style="margin: 0 auto 1rem" />
+        <img src="%BASE_URL%brand/logo-480.png" width="240" height="123" alt="Cyber++" style="margin: 0 auto 1rem" />
         <p>Cyber++ — Digital studio. Please enable JavaScript to view this site.</p>
       </div>
     </noscript>

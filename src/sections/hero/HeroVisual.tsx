@@ -6,7 +6,8 @@ import { Icon } from '../../components/Icon'
 import { prefersReducedMotion } from '../../lib/motion'
 import type { WorkstationScene } from '../../three/WorkstationScene'
 
-const MODEL_URL = '/models/workstation.glb'
+const BASE_URL = import.meta.env.BASE_URL
+const MODEL_URL = `${BASE_URL}models/workstation.glb`
 
 /**
  * Hero centrepiece. Weak devices paint a pre-rendered still (instant, no
@@ -207,11 +208,11 @@ export function HeroVisual({ deferred = false }: { deferred?: boolean }) {
       <picture className="hero-visual__still" aria-hidden="true">
         <source
           type="image/webp"
-          srcSet={`/visuals/workstation-${theme}-720.webp 720w, /visuals/workstation-${theme}-1280.webp 1280w`}
+          srcSet={`${BASE_URL}visuals/workstation-${theme}-720.webp 720w, ${BASE_URL}visuals/workstation-${theme}-1280.webp 1280w`}
           sizes="(min-width: 1024px) 50vw, 92vw"
         />
         <img
-          src={`/visuals/workstation-${theme}-720.webp`}
+          src={`${BASE_URL}visuals/workstation-${theme}-720.webp`}
           width={1280}
           height={1000}
           alt=""
