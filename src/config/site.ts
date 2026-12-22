@@ -55,7 +55,7 @@ export const contact: ContactConfig = {
 
 /** Social links shown in the contact section and footer. Order here = order on the page. */
 export const socials: SocialLink[] = [
-  { id: 'facebook', url: 'https://www.facebook.com/people/Cyber-Plus-Plus/61597431355934/', handle: 'Cyber++' },
+  { id: 'facebook', url: 'https://www.facebook.com/people/cyber-plus-plus/61597431355934/', handle: 'Cyber++' },
   { id: 'instagram', url: 'https://www.instagram.com/cyber.plus.plus/', handle: '@cyber.plus.plus' },
   { id: 'email', url: 'contact.cyberplusplus@gmail.com', handle: 'contact.cyberplusplus@gmail.com' },
 ]
