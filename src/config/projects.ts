@@ -15,7 +15,7 @@
  */
 import type { LocalizedText } from '../i18n/types'
 
-const publicBase = import.meta.env.BASE_URL
+const BASE_URL = import.meta.env.BASE_URL
 
 export type ProjectCategory = 'web' | 'mobile' | 'desktop' | 'other'
 
@@ -55,7 +55,7 @@ export const projects: Project[] = [
     order: 1,
     accent: '#1fb6ff',
     year: 2026,
-    image: `${publicBase}projects/phantrix-dashboard.webp`,
+    image: `${BASE_URL}projects/phantrix-dashboard.webp`,
     title: { ar: 'Phantrix VPN', fr: 'Phantrix VPN', en: 'Phantrix VPN' },
     description: {
       ar: 'عميل VPN مجاني ومفتوح المصدر لـ OpenVPN، مطوّر بـ Flutter. مع مفتاح إيقاف وتقسيم النفق حسب التطبيق وأدوات تشخيص على Windows.',
@@ -72,7 +72,7 @@ export const projects: Project[] = [
     order: 2,
     accent: '#2bb673',
     year: 2026,
-    image: `${publicBase}projects/moltazim.webp`,
+    image: `${BASE_URL}projects/moltazim.webp`,
     title: { ar: 'Moltazim', fr: 'Moltazim', en: 'Moltazim' },
     description: {
       ar: 'تطبيق أندرويد للعبادة اليومية: مواقيت الصلاة والتذكيرات، وضع تركيز الصلاة، القرآن دون اتصال (حفص وورش)، الحفظ، الأذكار، القبلة، التقويم الهجري النافذة في الشاشة الرئيسية.',
@@ -89,7 +89,7 @@ export const projects: Project[] = [
     order: 3,
     accent: '#ff7a1a',
     year: 2026,
-    image: `${publicBase}projects/cyber-plus-plus.webp`,
+    image: `${BASE_URL}brand/logo-960.webp`,
     title: { ar: 'موقع Cyber++', fr: 'Site Cyber++', en: 'Cyber++ website' },
     description: {
       ar: 'الموقع الرسمي لـ Cyber++: موقع بثلاث لغات (العربية والفرنسية والإنجليزية) يدعم RTL، بوضعين فاتح وداكن ومكتب عمل ثلاثي الأبعاد تفاعلي مبني في Blender.',

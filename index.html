@@ -30,7 +30,6 @@
     <script>
       ;(function () {
         var d = document.documentElement
-        var base = '%BASE_URL%'
         var get = function (k) {
           try {
             return localStorage.getItem(k)
@@ -85,8 +84,8 @@
           pl.rel = 'preload'
           pl.as = 'image'
           pl.type = 'image/webp'
-          pl.href = base + 'visuals/workstation-' + t + '-720.webp'
-          pl.setAttribute('imagesrcset', base + 'visuals/workstation-' + t + '-720.webp 720w, ' + base + 'visuals/workstation-' + t + '-1280.webp 1280w')
+          pl.href = '%BASE_URL%visuals/workstation-' + t + '-720.webp'
+          pl.setAttribute('imagesrcset', '%BASE_URL%visuals/workstation-' + t + '-720.webp 720w, %BASE_URL%visuals/workstation-' + t + '-1280.webp 1280w')
           pl.setAttribute('imagesizes', '(min-width: 1024px) 50vw, 92vw')
           pl.setAttribute('fetchpriority', 'high')
           document.head.appendChild(pl)
