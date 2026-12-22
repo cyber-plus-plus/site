@@ -75,7 +75,7 @@ export const projects: Project[] = [
     image: `${BASE_URL}projects/moltazim.webp`,
     title: { ar: 'Moltazim', fr: 'Moltazim', en: 'Moltazim' },
     description: {
-      ar: 'تطبيق أندرويد للعبادة اليومية: مواقيت الصلاة والتذكيرات، وضع تركيز الصلاة، القرآن دون اتصال (حفص وورش)، الحفظ، الأذكار، القبلة، التقويم الهجري النافذة في الشاشة الرئيسية.',
+      ar: 'تطبيق أندرويد للعبادة اليومية: مواقيت الصلاة والتذكيرات، وضع تركيز الصلاة، القرآن دون اتصال (حفص وورش)، الحفظ، الأذكار، القبلة، التقويم الهجري و نافذة في الشاشة الرئيسية.',
       fr: 'Application Android pour le culte quotidien : horaires de prière et rappels, Prayer Focus, Coran hors ligne (Hafs et Warsh), mémorisation, dhikr, Qibla, calendrier hégirien et widget d’écran d’accueil.',
       en: 'Android app for daily worship: prayer times and reminders, Prayer Focus, offline Quran (Hafs and Warsh), memorization tools, dhikr, Qibla, Hijri calendar and a home screen widget.',
     },
