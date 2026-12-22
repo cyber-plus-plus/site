@@ -18,6 +18,8 @@
  *
  *  `icon` must be a name from src/components/Icon.tsx (TypeScript will tell
  *  you if it is not).
+ *
+ *  Full walkthrough with copy-paste examples: docs/CUSTOMIZING.md
  */
 import type { IconName } from '../components/Icon'
 import type { LocalizedText } from '../i18n/types'

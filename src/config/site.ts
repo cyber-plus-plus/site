@@ -10,6 +10,8 @@
  *     "coming soon" state instead.
  *   • Replace `null` with the real value and it appears everywhere it is used
  *     (contact section, footer, request builder, structured data).
+ *
+ *  See docs/CUSTOMIZING.md for examples.
  */
 import type { LocalizedText } from '../i18n/types'
 
@@ -55,7 +57,7 @@ export const contact: ContactConfig = {
 
 /** Social links shown in the contact section and footer. Order here = order on the page. */
 export const socials: SocialLink[] = [
-  { id: 'facebook', url: 'https://www.facebook.com/people/cyber-plus-plus/61597431355934/', handle: 'Cyber++' },
+  { id: 'facebook', url: 'https://www.facebook.com/people/Cyber-Plus-Plus/61597431355934/', handle: 'Cyber++' },
   { id: 'instagram', url: 'https://www.instagram.com/cyber.plus.plus/', handle: '@cyber.plus.plus' },
   { id: 'email', url: 'contact.cyberplusplus@gmail.com', handle: 'contact.cyberplusplus@gmail.com' },
 ]

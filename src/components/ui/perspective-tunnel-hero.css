@@ -272,7 +272,7 @@
   display: block;
   width: clamp(196px, 23vw, 340px);
   aspect-ratio: 1744 / 891;
-  background-image: url("/site/brand/logo-480.webp");
+  background-image: url("/brand/logo-480.webp");
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
@@ -430,7 +430,7 @@
    to composite during touch scrolling. */
 @media (max-width: 1023px) {
   .tunnel__logo {
-    background-image: url("/site/brand/logo-240.webp");
+    background-image: url("/brand/logo-240.webp");
   }
   .tunnel__bg {
     background: radial-gradient(closest-side at 50% 48%, var(--glow-orange), transparent 72%);
