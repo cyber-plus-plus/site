@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr-DZ" dir="ltr" data-theme="dark" data-locale="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Cyber++ — Studio digital</title>
+    <meta
+      name="description"
+      content="Cyber++ : un studio digital qui conçoit et développe sites web, boutiques en ligne, applications mobiles et de bureau, et logiciels sur mesure."
+    />
+    <meta name="theme-color" content="#070b14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png" />
+    <link rel="apple-touch-icon" href="/brand/icon-180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cyber++" />
+    <meta property="og:title" content="Cyber++ — Studio digital" />
+    <meta property="og:description" content="Studio digital : sites web, boutiques en ligne, applications mobiles et de bureau, et logiciels sur mesure." />
+    <meta property="og:image" content="/brand/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preload" as="image" href="/brand/logo-240.webp" type="image/webp" />
+
+    <!--
+      Boot: resolve language (?lang → saved → browser → fr) and theme (saved → OS)
+      BEFORE first paint so there is no flash of the wrong theme / direction.
+    -->
+    <script>
+      ;(function () {
+        var d = document.documentElement
+        var get = function (k) {
+          try {
+            return localStorage.getItem(k)
+          } catch (e) {
+            return null
+          }
+        }
+        var ok = { ar: 1, fr: 1, en: 1 }
+        var q = new URLSearchParams(location.search).get('lang')
+        var l = ok[q] ? q : get('cyberpp.locale')
+        if (!ok[l]) {
+          var langs = navigator.languages || [navigator.language || '']
+          l = 'fr'
+          for (var i = 0; i < langs.length; i++) {
+            var c = String(langs[i]).slice(0, 2).toLowerCase()
+            if (ok[c]) {
+              l = c
+              break
+            }
+          }
+        }
+        d.dataset.locale = l
+        d.lang = l === 'ar' ? 'ar-DZ' : l === 'fr' ? 'fr-DZ' : 'en'
+        d.dir = l === 'ar' ? 'rtl' : 'ltr'
+        var t = get('cyberpp.theme')
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        d.dataset.theme = t
+        d.style.colorScheme = t
+        var tc = document.querySelector('meta[name="theme-color"]')
+        if (tc) tc.setAttribute('content', t === 'light' ? '#f5f3ee' : '#070b14')
+        d.classList.add('js')
+        // Weak devices, data-saver, reduced-motion and 2G skip the tunnel, so
+        // only then is the hero still the LCP and worth preloading. With the
+        // tunnel the logo marks are CSS backgrounds and the LCP is the copy.
+        var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+        var forcedTier = new URLSearchParams(location.search).get('tier')
+        var conn = navigator.connection
+        var intro =
+          forcedTier !== 'low' &&
+          !reduced &&
+          (forcedTier === 'high' ||
+            forcedTier === 'mid' ||
+            (!(conn && conn.saveData) &&
+              !(conn && /(^|-)2g$/.test(conn.effectiveType || '')) &&
+              (navigator.deviceMemory || 4) > 2 &&
+              (navigator.hardwareConcurrency || 4) > 2 &&
+              'WebGL2RenderingContext' in window))
+        if (!intro) {
+          // A concrete href lets the request start immediately; the srcset
+          // still upgrades to the 1280 variant on wide screens.
+          var pl = document.createElement('link')
+          pl.rel = 'preload'
+          pl.as = 'image'
+          pl.type = 'image/webp'
+          pl.href = '/visuals/workstation-' + t + '-720.webp'
+          pl.setAttribute('imagesrcset', '/visuals/workstation-' + t + '-720.webp 720w, /visuals/workstation-' + t + '-1280.webp 1280w')
+          pl.setAttribute('imagesizes', '(min-width: 1024px) 50vw, 92vw')
+          pl.setAttribute('fetchpriority', 'high')
+          document.head.appendChild(pl)
+        }
+      })()
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Cyber++",
+        "description": "Digital studio: websites, online stores, mobile and desktop applications, and custom software.",
+        "logo": "/brand/logo-960.webp",
+        "image": "/brand/og-image.jpg"
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="padding: 2rem; font-family: system-ui, sans-serif; text-align: center">
+        <img src="/brand/logo-480.png" width="240" height="123" alt="Cyber++" style="margin: 0 auto 1rem" />
+        <p>Cyber++ — Digital studio. Please enable JavaScript to view this site.</p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

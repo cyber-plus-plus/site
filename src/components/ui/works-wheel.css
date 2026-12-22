@@ -1,0 +1,333 @@
+/* Works wheel - a portfolio ring that turns into a perspective drum.
+   Values come from the site tokens so both themes stay in sync. */
+
+.works-wheel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 24rem;
+  overflow: hidden;
+  user-select: none;
+  color: var(--text);
+  background:
+    radial-gradient(70% 65% at 50% 50%, var(--glow-orange), transparent 72%),
+    radial-gradient(60% 50% at 82% 18%, var(--glow-blue), transparent 70%);
+}
+
+.works-wheel__stage {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: pan-x;
+  outline: none;
+}
+
+.works-wheel__stage:active {
+  cursor: grabbing;
+}
+
+.works-wheel--scroll .works-wheel__stage,
+.works-wheel--scroll .works-wheel__stage:active {
+  cursor: default;
+  touch-action: auto;
+}
+
+.works-wheel__stage:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -4px;
+}
+
+.works-wheel__drum {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-style: preserve-3d;
+}
+
+.works-wheel__card {
+  position: absolute;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: start;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  outline: none;
+  will-change: transform, opacity;
+}
+
+.works-wheel__card:focus-visible .works-wheel__face {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.works-wheel__face {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-2);
+  background: var(--surface-2);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.05) inset,
+    0 24px 50px -22px rgb(0 0 0 / 0.8);
+  transform-origin: center;
+  will-change: transform;
+  transition: border-color var(--dur-2) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .works-wheel__card:hover .works-wheel__face {
+    border-color: var(--accent);
+  }
+}
+
+.works-wheel__media,
+.works-wheel__media > *,
+.works-wheel__img,
+.works-wheel__preview {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.works-wheel__img {
+  object-fit: cover;
+}
+
+/* The illustrated project preview is designed as a 16:10 card; crop it to the
+   wheel card and let it fill the face. */
+.works-wheel__media .pp-frame {
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+}
+
+.works-wheel__media .pp-frame > * {
+  transition: transform var(--dur-4) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .works-wheel__card:hover .pp-frame > * {
+    transform: scale(1.04);
+  }
+}
+
+.works-wheel__meta,
+.works-wheel__badge {
+  position: absolute;
+  top: 0.75rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  max-width: calc(100% - 1.5rem);
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.works-wheel__meta {
+  inset-inline-start: 0.75rem;
+  color: var(--text);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  border: 1px solid var(--line-2);
+}
+
+.works-wheel__badge {
+  inset-inline-end: 0.75rem;
+  color: #2a1600;
+  background: repeating-linear-gradient(-45deg, #ffb21a 0 6px, #ffc94d 6px 12px);
+}
+
+.works-wheel__action {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  color: var(--text);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  border: 1px solid var(--line);
+  font-size: 0.7rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity var(--dur-2) var(--ease-out),
+    transform var(--dur-2) var(--ease-out);
+  pointer-events: none;
+}
+
+.works-wheel__action-icon {
+  width: 0.65rem;
+  height: 0.65rem;
+}
+
+.works-wheel__card[aria-selected='true'] .works-wheel__action,
+.works-wheel__card:hover .works-wheel__action,
+.works-wheel__card:focus-visible .works-wheel__action {
+  opacity: 1;
+  transform: none;
+}
+
+.works-wheel__label,
+.works-wheel__title {
+  position: absolute;
+  pointer-events: none;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.works-wheel__label {
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.works-wheel__title {
+  top: 50%;
+  inset-inline-start: 8%;
+  max-width: 23%;
+  transform: translateY(-50%);
+  opacity: 0;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.works-wheel__side {
+  position: absolute;
+  top: 7.5%;
+  inset-inline-end: 2.5%;
+  z-index: 3;
+  display: grid;
+  justify-items: end;
+  gap: 1.25rem;
+  max-width: 22%;
+  pointer-events: none;
+}
+
+.works-wheel__index {
+  display: grid;
+  gap: 0;
+  text-align: end;
+  line-height: 1.75;
+  color: var(--text-3);
+  pointer-events: auto;
+}
+
+.works-wheel__index-btn {
+  padding: 0.12em 0;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-align: end;
+  outline: none;
+  cursor: pointer;
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.works-wheel__index-btn:hover,
+.works-wheel__index-btn:focus-visible {
+  color: var(--text);
+}
+
+.works-wheel__index-btn.is-active {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.works-wheel__hint {
+  max-width: 14rem;
+  color: var(--text-3);
+  line-height: 1.5;
+  text-align: end;
+  text-wrap: pretty;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 639px) {
+  .works-wheel {
+    min-height: 26rem;
+  }
+  .works-wheel__side {
+    top: auto;
+    bottom: 0.9rem;
+    inset-inline-end: 0.9rem;
+    max-width: 55%;
+    gap: 0.4rem;
+  }
+  .works-wheel__index {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.2rem 0.7rem;
+    line-height: 1.5;
+  }
+  .works-wheel__index-btn {
+    padding: 0.2em 0;
+  }
+  .works-wheel__hint {
+    display: none;
+  }
+  .works-wheel__title {
+    display: none;
+  }
+  .works-wheel__meta,
+  .works-wheel__badge {
+    top: 0.5rem;
+    font-size: 0.58rem;
+  }
+  .works-wheel__meta {
+    inset-inline-start: 0.5rem;
+  }
+  .works-wheel__badge {
+    inset-inline-end: 0.5rem;
+  }
+  .works-wheel__action {
+    right: 0.5rem;
+    bottom: 0.5rem;
+    font-size: 0.62rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .works-wheel__face,
+  .works-wheel__action,
+  .works-wheel__media .pp-frame > * {
+    transition: none;
+  }
+}
+
+/* Arabic must keep its joins: no tracking, no forced upper case. */
+:root[data-locale='ar'] :is(.works-wheel__title, .works-wheel__label) {
+  letter-spacing: 0;
+  font-weight: 700;
+  line-height: 1.35;
+}
+:root[data-locale='ar'] :is(.works-wheel__meta, .works-wheel__badge, .works-wheel__hint) {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+  text-transform: none;
+}

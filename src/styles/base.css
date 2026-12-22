@@ -1,0 +1,504 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 0.75rem);
+  background: var(--bg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: rgb(255 138 61 / 0.18);
+}
+
+:root[data-locale='ar'] body {
+  line-height: 1.75;
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  touch-action: manipulation;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+:root[data-locale='ar'] :is(h1, h2, h3) {
+  letter-spacing: 0;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background: var(--orange-500);
+  color: #120800;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ── layout helpers ─────────────────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section-y);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  inset-inline-start: 1rem;
+  top: 0.75rem;
+  z-index: calc(var(--z-dialog) + 1);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+  transform: translateY(-160%);
+  transition: transform var(--dur-2) var(--ease-out);
+}
+.skip-link:focus-visible {
+  transform: none;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-feature-settings: 'calt' 0;
+}
+
+/* keep the brand LTR inside RTL text */
+.brand-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.grad-text {
+  background: var(--grad-ember-text, var(--grad-ember));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ── section heading ───────────────────────────────────────────────────── */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-2);
+}
+.eyebrow::before {
+  content: '';
+  width: 1.6rem;
+  height: 1px;
+  background: var(--grad-ember);
+}
+.eyebrow .pp {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.section-head {
+  display: grid;
+  gap: var(--sp-3);
+  max-width: 46rem;
+  margin-bottom: clamp(1.25rem, 0.8rem + 2vw, 2.75rem);
+}
+.section-head h2 {
+  font-size: var(--fs-2xl);
+}
+.section-head .lead {
+  color: var(--text-2);
+  font-size: var(--fs-md);
+  max-width: 40rem;
+}
+
+/* ── buttons ───────────────────────────────────────────────────────────── */
+.btn {
+  --btn-h: 3rem;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: var(--btn-h);
+  padding: 0 1.35rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  line-height: 1.2;
+  white-space: nowrap;
+  isolation: isolate;
+  transition:
+    transform var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out),
+    background-color var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out),
+    color var(--dur-2) var(--ease-out);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn .icon {
+  flex: none;
+  transition: transform var(--dur-2) var(--ease-out);
+}
+:root[dir='rtl'] .btn .icon-flip {
+  transform: scaleX(-1);
+}
+
+.btn-primary {
+  overflow: hidden; /* contain the sheen pseudo-element (RTL overflow) */
+  color: var(--on-accent);
+  background: var(--grad-ember);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.35) inset,
+    0 10px 24px -10px rgb(255 106 26 / 0.65);
+}
+.btn-primary::after {
+  /* sheen sweep on hover — transform only */
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  z-index: -1;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.35) inset,
+      0 16px 32px -12px rgb(255 106 26 / 0.75);
+  }
+  .btn-primary:hover::after {
+    transform: translateX(120%);
+    transition: transform 700ms var(--ease-out);
+  }
+  .btn:hover .icon-nudge {
+    transform: translateX(3px);
+  }
+  :root[dir='rtl'] .btn:hover .icon-nudge {
+    transform: translateX(-3px) scaleX(-1);
+  }
+}
+:root[dir='rtl'] .btn .icon-nudge {
+  transform: scaleX(-1);
+}
+
+.btn-ghost {
+  color: var(--text);
+  border: 1px solid var(--line-2);
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+}
+@media (hover: hover) {
+  .btn-ghost:hover {
+    border-color: var(--accent-2);
+    transform: translateY(-2px);
+  }
+}
+
+.btn-sm {
+  --btn-h: 2.5rem;
+  padding: 0 1rem;
+}
+
+.btn[aria-disabled='true'],
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Phones have no hover: use a quick press state for every tappable surface. */
+@media (hover: none) {
+  :is(.lane, .filter-chip, .studio-tab__btn, .more-card, .ticket__item, .project-card__open, .project-card__visit, .project-dialog__thumbs button):active {
+    opacity: 0.72;
+  }
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  transition:
+    border-color var(--dur-2) var(--ease-out),
+    background-color var(--dur-2) var(--ease-out),
+    transform var(--dur-2) var(--ease-out);
+}
+@media (hover: hover) {
+  .icon-btn:hover {
+    border-color: var(--line-2);
+    background: var(--surface-2);
+  }
+}
+.icon-btn:active {
+  transform: scale(0.94);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--text-2);
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface-2) 70%, transparent);
+  white-space: nowrap;
+}
+
+.badge-example {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #2a1600;
+  background: repeating-linear-gradient(-45deg, #ffb21a 0 6px, #ffc94d 6px 12px);
+}
+:root[data-locale='ar'] .badge-example {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--font-arabic);
+}
+
+/* ── reveal on scroll (one shared IntersectionObserver) ────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    transition:
+      opacity var(--dur-4) var(--ease-out),
+      transform var(--dur-4) var(--ease-out);
+    transition-delay: calc(var(--d, 0) * 70ms);
+  }
+  .js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── view transitions: theme circle + language cross-fade ──────────────── */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-out);
+}
+.vt-theme::view-transition-old(root) {
+  animation: none;
+}
+.vt-theme::view-transition-new(root) {
+  animation: vt-reveal 560ms var(--ease-in-out);
+}
+@keyframes vt-reveal {
+  from {
+    clip-path: circle(0 at var(--vt-x) var(--vt-y));
+  }
+  to {
+    clip-path: circle(var(--vt-r) at var(--vt-x) var(--vt-y));
+  }
+}
+.vt-locale::view-transition-old(root) {
+  animation: vt-fade-out 200ms ease-in both;
+}
+.vt-locale::view-transition-new(root) {
+  animation: vt-fade-in 320ms var(--ease-out) both;
+}
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* ── scroll progress (CSS scroll-driven; no JS) ────────────────────────── */
+.scroll-progress {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  z-index: calc(var(--z-header) + 1);
+  background: var(--grad-brand);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  display: none;
+}
+:root[dir='rtl'] .scroll-progress {
+  transform-origin: right center;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      display: block;
+      animation: progress-grow linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+@keyframes progress-grow {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+main:focus { outline: none; }
+
+/* Arabic script must never be letter-spaced: it breaks letter joining */
+:root[data-locale='ar'] :is(.eyebrow, .mono, .chip, .btn) {
+  letter-spacing: 0;
+}
+:root[data-locale='ar'] .hero .eyebrow {
+  font-family: var(--font-arabic);
+  font-size: var(--fs-sm);
+}
+
+/* Language-switch labels in Arabic on FR/EN pages: system Arabic font, so the
+   Arabic webfont is only downloaded when the page is actually in Arabic. */
+:root:not([data-locale='ar']) [lang^='ar'] {
+  font-family: system-ui, 'Segoe UI', Tahoma, 'Geeza Pro', 'Noto Sans Arabic', sans-serif !important;
+}
+section[tabindex='-1']:focus { outline: none; }
+
+@media (min-width: 768px) {
+  .section-head .lead {
+    font-size: var(--fs-lg);
+  }
+}

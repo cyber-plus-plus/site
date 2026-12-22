@@ -1,0 +1,518 @@
+/* Perspective tunnel — the opening sequence of the home page.
+   Scroll drives the whole piece through a sticky stage; the rAF loop lives in
+   perspective-tunnel-hero.tsx and writes transforms only. Everything here is
+   built from the site tokens so both themes and RTL stay in sync. */
+
+.tunnel {
+  position: relative;
+  height: 200vh;
+  height: 200svh;
+  background: var(--bg);
+}
+
+.tunnel__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: clip;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  padding-top: var(--header-h);
+  background: var(--bg);
+}
+
+.tunnel__visual {
+  position: absolute;
+  inset: 0;
+  perspective: 1200px;
+  perspective-origin: 50% 48%;
+  overflow: clip;
+}
+
+/* ── ground ─────────────────────────────────────────────────────────────── */
+.tunnel__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(closest-side at 50% 48%, var(--glow-orange), transparent 72%),
+    radial-gradient(closest-side at 82% 14%, var(--glow-blue), transparent 68%),
+    radial-gradient(closest-side at 16% 86%, var(--glow-blue), transparent 70%);
+  opacity: 0.9;
+}
+
+.tunnel__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 52px 52px;
+  background-position: center center;
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, #000 20%, transparent 78%);
+  mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, #000 20%, transparent 78%);
+}
+
+.tunnel__ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.tunnel__ring--a {
+  width: 46vmin;
+  height: 46vmin;
+  border: 1px solid color-mix(in srgb, var(--orange-500) 30%, transparent);
+}
+
+.tunnel__ring--b {
+  width: 74vmin;
+  height: 74vmin;
+  border: 1px dashed color-mix(in srgb, var(--blue-500) 24%, transparent);
+}
+
+.tunnel__flash {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 54vmax;
+  height: 54vmax;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.25);
+  background: radial-gradient(
+    circle,
+    rgb(255 255 255 / 0.45) 0%,
+    color-mix(in srgb, var(--orange-300) 45%, transparent) 24%,
+    color-mix(in srgb, var(--orange-500) 14%, transparent) 48%,
+    transparent 70%
+  );
+}
+
+.tunnel__vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 78% 74% at 50% 50%, transparent 55%, var(--bg) 100%),
+    linear-gradient(to bottom, var(--bg) 0%, transparent 14%, transparent 86%, var(--bg) 100%);
+  opacity: 0.9;
+}
+
+/* ── stage + panels ─────────────────────────────────────────────────────── */
+.tunnel__stage {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.tunnel__cards {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  /* The panels are switched on by the rAF once the corridor moves. Until then
+     they stay out of layout and first paint. */
+  display: none;
+}
+
+.tunnel__card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  user-select: none;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.tunnel__card-inner {
+  --tone-a: var(--orange-500);
+  --tone-b: var(--orange-300);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: clamp(0.75rem, 1.2vw, 1.15rem);
+  overflow: hidden;
+  border-radius: inherit;
+  border: 1px solid color-mix(in srgb, var(--tone-a) 26%, var(--line-2));
+  background:
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--tone-a) 16%, var(--surface)) 0%,
+      var(--surface) 54%,
+      color-mix(in srgb, var(--surface-2) 82%, #000) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 18px 40px -20px rgb(0 0 0 / 0.65);
+}
+
+.tunnel__card[data-tone="volt"] .tunnel__card-inner {
+  --tone-a: var(--blue-500);
+  --tone-b: var(--blue-300);
+}
+
+.tunnel__card[data-tone="violet"] .tunnel__card-inner {
+  --tone-a: var(--violet-500);
+  --tone-b: var(--blue-300);
+}
+
+.tunnel__card-glow {
+  position: absolute;
+  inset: -30% -20% auto auto;
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--tone-a) 45%, transparent),
+    transparent
+  );
+  opacity: 0.85;
+}
+
+.tunnel__card-glyph {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  color: color-mix(in srgb, var(--tone-b) 26%, transparent);
+}
+
+.tunnel__card-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.tunnel__card-icon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 10px;
+  color: #fff;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--tone-a) 90%, #fff),
+    color-mix(in srgb, var(--tone-a) 70%, #000)
+  );
+  box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--tone-a) 70%, transparent);
+}
+
+.tunnel__card-num {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: color-mix(in srgb, var(--text-3) 85%, transparent);
+}
+
+.tunnel__card-text {
+  position: relative;
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.tunnel__card-text strong {
+  font-family: var(--font-display);
+  font-size: clamp(0.92rem, 1.25vw, 1.12rem);
+  font-weight: 650;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.tunnel__card-kicker {
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--tone-b) 55%, var(--text-3));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:root[data-locale="ar"] .tunnel__card-kicker {
+  letter-spacing: 0;
+  text-transform: none;
+  font-family: var(--font-arabic);
+  font-size: 0.72rem;
+}
+
+/* ── centred brand panel ────────────────────────────────────────────────── */
+.tunnel__center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(34rem, 84vw);
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  text-align: center;
+  transform: translate3d(-50%, -50%, 0);
+}
+
+.tunnel__logo {
+  display: block;
+  width: clamp(196px, 23vw, 340px);
+  aspect-ratio: 1744 / 891;
+  background-image: url("/brand/logo-480.webp");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.tunnel__rule {
+  width: 4.25rem;
+  height: 1px;
+  background: var(--grad-brand);
+  opacity: 0.9;
+}
+
+.tunnel__tagline {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.7vw, 1.45rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.tunnel__eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Closing line after the last panel has gone past: the brand promise, not a
+   second logo — the hero below already carries the mark. */
+.tunnel__outro {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(30rem, 82vw);
+  display: grid;
+  justify-items: center;
+  gap: 0.65rem;
+  text-align: center;
+  opacity: 0;
+  transform: translate3d(-50%, -50%, 0);
+  pointer-events: none;
+}
+
+.tunnel__outro-mark {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  color: var(--accent);
+}
+
+.tunnel__outro p {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2vw, 1.65rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+:root[data-locale="ar"] .tunnel__outro p {
+  letter-spacing: 0;
+}
+
+:root[data-locale="ar"] .tunnel__eyebrow {
+  letter-spacing: 0;
+  text-transform: none;
+  font-family: var(--font-arabic);
+  font-size: 0.82rem;
+}
+
+/* ── affordances ────────────────────────────────────────────────────────── */
+.tunnel__hint {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(1.4rem + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  pointer-events: none;
+}
+
+:root[data-locale="ar"] .tunnel__hint {
+  letter-spacing: 0;
+  text-transform: none;
+  font-family: var(--font-arabic);
+  font-size: 0.8rem;
+}
+
+.tunnel__hint-line {
+  width: 1px;
+  height: 1.8rem;
+  background: linear-gradient(to bottom, var(--orange-500), transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tunnel__hint-line {
+    animation: tunnel-cue 2.2s var(--ease-in-out) infinite;
+    transform-origin: top center;
+  }
+}
+
+@keyframes tunnel-cue {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* ── light theme ────────────────────────────────────────────────────────── */
+:root[data-theme="light"] .tunnel__card-inner {
+  background:
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--tone-a) 20%, #fff) 0%,
+      var(--surface) 58%,
+      color-mix(in srgb, var(--tone-a) 10%, var(--surface-2)) 100%
+    );
+  border-color: color-mix(in srgb, var(--tone-a) 30%, var(--line-2));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    0 22px 50px -22px rgb(15 23 42 / 0.35),
+    0 0 0 1px rgb(15 23 42 / 0.06);
+}
+
+:root[data-theme="light"] .tunnel__card-glyph {
+  color: color-mix(in srgb, var(--tone-a) 22%, transparent);
+}
+
+:root[data-theme="light"] .tunnel__flash {
+  background: radial-gradient(
+    circle,
+    rgb(255 255 255 / 0.6) 0%,
+    color-mix(in srgb, var(--orange-300) 35%, transparent) 26%,
+    transparent 68%
+  );
+}
+
+:root[data-theme="light"] .tunnel__logo {
+  filter: drop-shadow(0 14px 32px rgb(242 84 26 / 0.16));
+}
+
+/* Tablets and phones use the 240px asset, which the header already preloads.
+   The same breakpoint drops the paint-heavy layers (per-card glows, large
+   glyph SVGs, masked grid, flash and vignette) so the moving cards stay cheap
+   to composite during touch scrolling. */
+@media (max-width: 1023px) {
+  .tunnel__logo {
+    background-image: url("/brand/logo-240.webp");
+  }
+  .tunnel__bg {
+    background: radial-gradient(closest-side at 50% 48%, var(--glow-orange), transparent 72%);
+    opacity: 0.8;
+  }
+  .tunnel__grid,
+  .tunnel__ring--b,
+  .tunnel__flash,
+  .tunnel__vignette,
+  .tunnel__card-glow,
+  .tunnel__card-glyph {
+    display: none;
+  }
+  .tunnel__card {
+    will-change: transform, opacity;
+  }
+  .tunnel__card-inner,
+  :root[data-theme="light"] .tunnel__card-inner {
+    background: var(--surface);
+    border-color: var(--line-2);
+    box-shadow: 0 10px 24px -18px rgb(0 0 0 / 0.55);
+  }
+  .tunnel__card-icon {
+    box-shadow: none;
+  }
+  .tunnel__ring--a,
+  .tunnel__center,
+  .tunnel__outro {
+    will-change: transform, opacity;
+  }
+}
+
+/* ── phones ─────────────────────────────────────────────────────────────── */
+@media (max-width: 767px) {
+  .tunnel {
+    height: 180vh;
+    height: 180svh;
+  }
+
+  .tunnel__visual {
+    perspective: 900px;
+  }
+
+  .tunnel__center {
+    gap: 0.7rem;
+    width: min(24rem, 86vw);
+  }
+
+  .tunnel__logo {
+    width: clamp(176px, 46vw, 260px);
+  }
+
+  .tunnel__tagline {
+    font-size: 1rem;
+  }
+
+  .tunnel__grid {
+    background-size: 38px 38px;
+  }
+
+  .tunnel__ring--b {
+    width: 84vmin;
+    height: 84vmin;
+  }
+}
+
+/* Short landscape phones: keep the logo and hint from colliding. */
+@media (max-height: 540px) {
+  .tunnel__tagline,
+  .tunnel__eyebrow {
+    display: none;
+  }
+
+  .tunnel__center {
+    gap: 0.4rem;
+  }
+
+  .tunnel__logo {
+    width: clamp(150px, 30vw, 210px);
+  }
+
+  .tunnel__hint-line {
+    height: 1rem;
+  }
+}

@@ -1,0 +1,557 @@
+.hero {
+  position: relative;
+  padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + clamp(1rem, 3vw, 2.5rem));
+  padding-bottom: clamp(2.5rem, 5vw, 5rem);
+  overflow: clip;
+  isolation: isolate;
+}
+
+/* ── static background: grid + faint circuit traces (no animation loop) ── */
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.hero__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 60% 35%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 70% at 60% 35%, #000 30%, transparent 75%);
+}
+.hero__bg::before,
+.hero__bg::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hero__bg::before {
+  width: 46rem;
+  height: 46rem;
+  inset-inline-end: -12rem;
+  top: -10rem;
+  background: radial-gradient(closest-side, var(--glow-blue), transparent);
+}
+.hero__bg::after {
+  width: 40rem;
+  height: 40rem;
+  inset-inline-start: -14rem;
+  bottom: -18rem;
+  background: radial-gradient(closest-side, var(--glow-orange), transparent);
+}
+.hero__circuit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--line-2);
+  stroke-width: 1.2;
+}
+.hero__circuit circle {
+  fill: var(--accent);
+  stroke: none;
+  opacity: 0.7;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero__circuit path {
+    stroke-dasharray: 900;
+    stroke-dashoffset: 900;
+    animation: trace-draw 2.4s var(--ease-out) 0.4s forwards;
+  }
+}
+@keyframes trace-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ── layout ── */
+.hero__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  min-height: min(52rem, calc(100svh - var(--header-h) - 4rem));
+}
+
+.hero__copy {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-5);
+  max-width: 38rem;
+}
+.hero__logo {
+  width: clamp(160px, 15vw, 220px);
+  height: auto;
+  margin-bottom: var(--sp-2);
+  filter: drop-shadow(0 12px 28px rgb(255 106 26 / 0.18));
+}
+.hero__title {
+  font-size: var(--fs-3xl);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+:root[data-locale='ar'] .hero__title {
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+.hero__line {
+  display: block;
+}
+.hero__lead {
+  font-size: var(--fs-lg);
+  color: var(--text-2);
+  max-width: 34rem;
+}
+.hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+.hero__lanes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-3);
+  width: 100%;
+  max-width: 24rem;
+  margin-top: var(--sp-2);
+}
+.lane {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  height: 100%;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  transition:
+    border-color var(--dur-2) var(--ease-out),
+    transform var(--dur-2) var(--ease-out),
+    background-color var(--dur-2) var(--ease-out);
+}
+.lane__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 10px;
+  color: #fff;
+}
+.lane--studio .lane__icon {
+  background: var(--grad-volt);
+}
+.lane--everyday .lane__icon {
+  background: var(--grad-ember);
+  color: var(--on-accent);
+}
+.lane__text {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.lane__text strong {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.lane__text span {
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+  line-height: 1.45;
+}
+@media (hover: hover) {
+  .lane:hover {
+    transform: translateY(-2px);
+    background: var(--surface);
+  }
+  .lane--studio:hover {
+    border-color: color-mix(in srgb, var(--blue-500) 55%, transparent);
+  }
+  .lane--everyday:hover {
+    border-color: color-mix(in srgb, var(--orange-500) 55%, transparent);
+  }
+}
+
+/* ── 3D visual ── */
+.hero-visual {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.28;
+  max-height: 40rem;
+}
+@media (min-width: 1024px) {
+  /* let the scene bleed toward the page edge — the hero clips overflow */
+  .hero-visual {
+    width: calc(100% + min(8vw, 7rem));
+    max-height: none;
+    margin-inline-end: calc(-1 * min(8vw, 7rem));
+  }
+}
+.hero-visual:focus {
+  outline: none;
+}
+.hero-visual__art {
+  position: absolute;
+  inset: 0;
+}
+.hero-visual__note {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0.5rem;
+  text-align: center;
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+.hero-visual__halo {
+  position: absolute;
+  inset: 12% 8%;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side at 35% 55%, var(--glow-orange), transparent),
+    radial-gradient(closest-side at 70% 40%, var(--glow-blue), transparent);
+  filter: blur(8px);
+}
+.hero-visual__still,
+.hero-visual__still img,
+.hero-visual__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero-visual__still img {
+  object-fit: contain;
+  transition: opacity var(--dur-4) var(--ease-out);
+}
+.hero-visual__canvas {
+  opacity: 0;
+  transition: opacity var(--dur-4) var(--ease-out);
+}
+.hero-visual.is-live .hero-visual__canvas {
+  opacity: 1;
+}
+/* Devices that run the live scene never show the still first: the model does
+   its intro on an empty stage, instead of flashing the finished preview and
+   then restarting from nothing. Weak devices / failures keep the still. */
+.hero-visual:not(.show-still):not(.is-live) .hero-visual__still img {
+  opacity: 0;
+}
+/* once the live scene is up, the still is gone for good */
+.hero-visual.is-live .hero-visual__still img {
+  opacity: 0;
+}
+/* opt-in live 3D on phones */
+.hero-visual__3d {
+  position: absolute;
+  inset-inline-end: 0.5rem;
+  bottom: 0.5rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  color: var(--text);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  box-shadow: var(--shadow-1);
+}
+.hero-visual__3d .icon {
+  color: var(--accent);
+}
+.hero-visual__loading {
+  position: absolute;
+  inset-inline-end: 1.25rem;
+  bottom: 1.25rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  border: 2px solid var(--line-2);
+  border-top-color: var(--orange-500);
+  animation: spin 800ms linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* The hero still paints immediately, with no entrance animation: it is the
+   LCP element on phones and must never wait on motion. */
+
+/* entrance for the copy */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__copy > * {
+    animation: hero-in 800ms var(--ease-out) both;
+  }
+  .hero__copy > :nth-child(2) {
+    animation-delay: 60ms;
+  }
+  .hero__copy > :nth-child(3) {
+    animation-delay: 120ms;
+  }
+  .hero__copy > :nth-child(4) {
+    animation-delay: 180ms;
+  }
+  .hero__copy > :nth-child(5) {
+    animation-delay: 240ms;
+  }
+  .hero__copy > :nth-child(6) {
+    animation-delay: 300ms;
+  }
+}
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* ── phones / tablets: title → 3D → text → CTAs (3D seen without scrolling) ── */
+@media (max-width: 1023px) {
+  .hero {
+    padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 0.75rem);
+    padding-bottom: var(--sp-6);
+  }
+  .hero__layout {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: var(--sp-3);
+  }
+  .hero__copy {
+    display: contents;
+  }
+  .hero__logo {
+    display: none; /* the header carries the logo on small screens */
+  }
+  .hero__copy > .eyebrow {
+    order: 1;
+  }
+  .hero__title {
+    order: 2;
+  }
+  .hero-visual {
+    order: 3;
+    width: calc(100% + var(--gutter) * 2);
+    max-width: none;
+    margin-inline: calc(-1 * var(--gutter));
+    aspect-ratio: 1.3;
+    max-height: min(26rem, 46svh);
+  }
+  .hero__lead {
+    order: 4;
+    max-width: 40rem;
+  }
+  .hero__ctas {
+    order: 5;
+    margin-top: var(--sp-1);
+  }
+  .hero__lanes {
+    order: 6;
+    max-width: 40rem;
+  }
+}
+@media (max-width: 560px) {
+  .hero__title {
+    font-size: clamp(2rem, 8.6vw, 2.5rem);
+  }
+  .hero__lead {
+    font-size: var(--fs-md);
+  }
+  .hero__ctas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-2);
+  }
+  .hero__ctas .btn {
+    padding-inline: 0.75rem;
+    white-space: normal;
+    text-align: center;
+  }
+  .hero__lanes {
+    display: none; /* the two CTAs already split the lanes on phones */
+  }
+}
+@media (max-width: 1023px) {
+  /* the scene has transparent margins: tuck the text in closer */
+  .hero-visual {
+    margin-block: -1.75rem -1.5rem;
+  }
+}
+@media (max-width: 560px) {
+  .hero__ctas .btn {
+    font-size: 0.875rem;
+    min-height: 2.875rem;
+  }
+  .hero__ctas .btn .icon {
+    display: none;
+  }
+}
+
+/* live-3D devices: the still stays painted under the canvas (see HeroVisual) */
+
+/* ══ Opening sequence ═════════════════════════════════════════════════════
+   Order: background grid + glows → logo → eyebrow trace → title lines rise
+   from a mask → lead → CTAs pop → (3D set assembles). Transform/opacity only. */
+.hero__line {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.1em;
+  margin-block: -0.1em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero__bg .hero__grid {
+    animation: grid-in 1.6s var(--ease-out) both;
+  }
+  .hero__bg::before,
+  .hero__bg::after {
+    animation: glow-in 2s var(--ease-out) 0.2s both;
+  }
+  @keyframes grid-in {
+    from {
+      opacity: 0;
+      transform: scale(1.08);
+    }
+  }
+  @keyframes glow-in {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+
+  /* reset the generic child fade; each piece gets its own motion */
+  .hero__copy > * {
+    animation: none;
+  }
+  .hero__logo {
+    animation: logo-in 1s var(--ease-out) 0.1s both !important;
+  }
+  @keyframes logo-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.86) rotate(-3deg);
+      filter: blur(6px) drop-shadow(0 0 0 transparent);
+    }
+  }
+  .hero__copy > .eyebrow {
+    animation: fade-up 0.7s var(--ease-out) 0.35s both;
+  }
+  .hero .eyebrow::before {
+    transform-origin: left center;
+    animation: trace 0.9s var(--ease-out) 0.4s both;
+  }
+  :root[dir='rtl'] .hero .eyebrow::before {
+    transform-origin: right center;
+  }
+  @keyframes trace {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  .hero__line-in {
+    display: block;
+    animation: line-up 1s var(--ease-out) both;
+  }
+  .hero__line:nth-of-type(1) .hero__line-in {
+    animation-delay: 0.5s;
+  }
+  .hero__line:nth-of-type(2) .hero__line-in {
+    animation-delay: 0.68s;
+  }
+  @keyframes line-up {
+    from {
+      transform: translateY(112%) rotate(2deg);
+    }
+  }
+  .hero__line-in.grad-text {
+    background-size: 220% 100%;
+    animation:
+      line-up 1s var(--ease-out) 0.68s both,
+      sheen 1.8s var(--ease-in-out) 1.5s 1 both;
+  }
+  @keyframes sheen {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: 0 0;
+    }
+  }
+  .hero__copy > .hero__lead {
+    animation: fade-up 0.8s var(--ease-out) 1s both;
+  }
+  .hero__copy > .hero__ctas {
+    animation: fade-up 0.8s var(--ease-out) 1.15s both;
+  }
+  .hero__ctas .btn {
+    animation: pop-in 0.7s var(--ease-out) both;
+  }
+  .hero__ctas .btn:nth-child(1) {
+    animation-delay: 1.2s;
+  }
+  .hero__ctas .btn:nth-child(2) {
+    animation-delay: 1.32s;
+  }
+  .hero__copy > .hero__lanes {
+    animation: fade-up 0.8s var(--ease-out) 1.45s both;
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.9);
+    }
+  }
+  .hero__circuit path {
+    animation-delay: 0.9s;
+  }
+  .hero-visual__canvas {
+    transition-duration: 500ms;
+  }
+  .site-header {
+    animation: header-in 0.8s var(--ease-out) 0.15s both;
+  }
+  @keyframes header-in {
+    from {
+      opacity: 0; /* opacity only: a transform would trap the fixed mobile menu */
+    }
+  }
+}
+
+/* ── phones/tablets: paint immediately, never wait on the staged entrance ──
+   The desktop opening is cinematic; on a phone it delays the only thing the
+   visitor needs. Everything above the fold is visible on first paint. */
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .hero__bg .hero__grid,
+  .hero__bg::before,
+  .hero__bg::after,
+  .hero__logo,
+  .hero__copy > *,
+  .hero .eyebrow::before,
+  .hero__line-in,
+  .hero__line-in.grad-text,
+  .hero__ctas .btn,
+  .hero__circuit path,
+  .site-header {
+    animation: none !important;
+  }
+}

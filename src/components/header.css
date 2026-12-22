@@ -1,0 +1,202 @@
+.site-header {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: var(--z-header);
+  padding-top: env(safe-area-inset-top, 0px);
+  transition:
+    background-color var(--dur-3) var(--ease-out),
+    border-color var(--dur-3) var(--ease-out);
+  border-bottom: 1px solid transparent;
+}
+.site-header.is-scrolled,
+.site-header.is-open {
+  background: var(--header-bg);
+  border-bottom-color: var(--line);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  height: var(--header-h);
+}
+
+.site-header__logo {
+  display: inline-flex;
+  flex: none;
+  padding: 4px 0;
+  border-radius: 8px;
+  direction: ltr;
+  transition:
+    opacity var(--dur-3) var(--ease-out),
+    transform var(--dur-3) var(--ease-out);
+}
+.site-header__logo img {
+  width: 96px;
+  height: auto;
+}
+/* Desktop: the hero shows the big logo; the header one slides in on scroll.
+   Phones/tablets: the header logo is always there (hero logo hidden). */
+@media (min-width: 1024px) {
+  .site-header:not(.is-scrolled):not(.is-open) .site-header__logo {
+    opacity: 0;
+    transform: translateY(-6px);
+    pointer-events: none;
+  }
+  .site-header:not(.is-scrolled):not(.is-open) .site-header__logo:focus-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.site-nav {
+  margin-inline: auto;
+}
+.site-nav ul {
+  display: flex;
+  gap: 0.25rem;
+}
+.site-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 2.5rem;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text-2);
+  transition: color var(--dur-2) var(--ease-out);
+}
+.site-nav a::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0.85rem;
+  bottom: 0.3rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--grad-ember);
+  transform: scaleX(0);
+  transition: transform var(--dur-3) var(--ease-out);
+}
+@media (hover: hover) {
+  .site-nav a:hover {
+    color: var(--text);
+  }
+}
+.site-nav a[aria-current='true'] {
+  color: var(--text);
+}
+.site-nav a[aria-current='true']::after {
+  transform: scaleX(1);
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-inline-start: auto;
+}
+.site-nav + .site-header__actions {
+  margin-inline-start: 0;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.mobile-menu {
+  position: fixed;
+  inset: calc(var(--header-h) + env(safe-area-inset-top, 0px)) 0 0 0;
+  z-index: var(--z-menu);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+  padding: var(--sp-5) var(--gutter) calc(var(--sp-6) + env(safe-area-inset-bottom, 0px));
+  background: var(--bg);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.mobile-menu__list {
+  display: grid;
+}
+.mobile-menu__list a {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  min-height: 3.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+.mobile-menu__list a .icon {
+  margin-inline-start: auto;
+  color: var(--text-3);
+}
+.mobile-menu__list a[aria-current='true'] {
+  color: var(--accent);
+}
+.mobile-menu__idx {
+  font-size: 0.8rem;
+  color: var(--text-3);
+  min-width: 1.75rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-menu:not([hidden]) .mobile-menu__list li {
+    animation: menu-in 420ms var(--ease-out) both;
+    animation-delay: calc(var(--i) * 45ms);
+  }
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.mobile-menu__footer {
+  display: grid;
+  gap: var(--sp-4);
+  margin-top: auto;
+}
+.mobile-menu__label {
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+:root[data-locale='ar'] .mobile-menu__label {
+  font-family: var(--font-arabic);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+@media (max-width: 1180px) {
+  .hide-md {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  .site-nav {
+    display: none;
+  }
+  .menu-toggle {
+    display: inline-grid;
+  }
+  .site-nav + .site-header__actions {
+    margin-inline-start: auto;
+  }
+}
+@media (max-width: 560px) {
+  .hide-sm {
+    display: none;
+  }
+}
+@media (min-width: 1024px) {
+  .mobile-menu {
+    display: none !important;
+  }
+}
