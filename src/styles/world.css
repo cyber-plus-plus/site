@@ -385,6 +385,11 @@
   color: var(--field-word);
   user-select: none;
 }
+/* the desk ends above the giant word instead of covering it */
+.hero-visual__still,
+.hero-visual__canvas {
+  translate: 0 -8%;
+}
 /* its text sits on top of the giant word: no see-through */
 .lane,
 .lane:hover {
@@ -400,9 +405,24 @@
 }
 @media (max-width: 1023px) {
   .hero__word {
-    bottom: 9%;
+    top: 77%;
+    bottom: auto;
     font-size: 24vw;
     font-size: 25cqi;
+  }
+  /* the word hangs below the scene: 24vw with its descender, starting 23% of
+     the scene's height above the bottom edge. The height
+     repeats the aspect-ratio and max-height set in hero.css. */
+  .hero-visual {
+    --visual-h: min(100vw / 1.3, 26rem, 46 * var(--svh));
+    margin-bottom: calc(24vw - 0.23 * var(--visual-h) - 0.25rem);
+  }
+  /* beside the braces, clear of the word */
+  .hero-visual__3d {
+    inset-inline-end: 0.25rem;
+    top: 1.25rem;
+    bottom: auto;
+    padding-inline: 0.75rem;
   }
 }
 /* short landscape phones: two columns, like the desktop */
