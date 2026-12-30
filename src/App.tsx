@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
 import { useI18n } from './i18n/I18nProvider'
+import { detectTier } from './lib/device'
+import { prefersReducedMotion } from './lib/motion'
 import { useRevealObserver } from './lib/useReveal'
 import { Header } from './components/Header'
+import { Pieces } from './components/Pieces'
 import { HeroIntro } from './sections/hero/HeroIntro'
 import { Hero } from './sections/hero/Hero'
 import { Studio } from './sections/studio/Studio'
@@ -16,6 +19,8 @@ export default function App() {
   // sections arrive on the next frame. The first paint never waits on the full
   // page, so the hero image and copy are on screen sooner on a phone.
   const [contentReady, setContentReady] = useState(false)
+  // same gate as the opening: the pixel walls exist only where they can move
+  const [live] = useState(() => !prefersReducedMotion() && detectTier() !== 'low')
   useEffect(() => {
     const id = requestAnimationFrame(() => setContentReady(true))
     return () => cancelAnimationFrame(id)
@@ -47,13 +52,17 @@ export default function App() {
         {contentReady && (
           <>
             <Studio />
+            {live && <div className="flip" data-flip aria-hidden="true" />}
             <Work />
+            {live && <div className="flip" data-flip aria-hidden="true" />}
             <Why />
+            {live && <div className="flip" data-flip aria-hidden="true" />}
             <Contact />
           </>
         )}
       </main>
       {contentReady && <Footer />}
+      {contentReady && live && <Pieces />}
     </>
   )
 }

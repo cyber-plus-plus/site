@@ -6,7 +6,8 @@ const EVENT = 'cyberpp:request-service'
 
 export function requestService(serviceId: string) {
   window.dispatchEvent(new CustomEvent<string>(EVENT, { detail: serviceId }))
-  document.getElementById('contact')?.scrollIntoView({ block: 'start' })
+  // the form, not the section: a full scene sits above it
+  document.querySelector('#contact form')?.scrollIntoView({ block: 'start' })
 }
 
 export function onServiceRequested(cb: (id: string) => void): () => void {

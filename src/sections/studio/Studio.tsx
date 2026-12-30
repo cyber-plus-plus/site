@@ -3,6 +3,7 @@ import { useI18n } from '../../i18n/I18nProvider'
 import { servicesOf, type Service } from '../../config/services'
 import { Icon } from '../../components/Icon'
 import { Eyebrow } from '../../components/Eyebrow'
+import { Station } from '../../components/station/Station'
 import { Showcase } from '../../components/mockups/Mockups'
 import { requestService } from '../../lib/serviceRequest'
 import { prefersReducedMotion } from '../../lib/motion'
@@ -83,13 +84,15 @@ export function Studio() {
 
   return (
     <section id="studio" className="section studio" aria-labelledby="studio-title">
-      <div className="container">
+      <Station sequence="assemble" word={t.studio.eyebrow}>
         <header className="section-head" data-reveal>
           <Eyebrow text={t.studio.eyebrow} />
           <h2 id="studio-title">{t.studio.title}</h2>
           <p className="lead">{t.studio.lead}</p>
         </header>
+      </Station>
 
+      <div className="container">
         {/* ── interactive stage: chips + one mock-up on phones, list + stage on desktop ── */}
         <div className="studio-stage" data-reveal>
           <div className="studio-tabs" role="group" aria-label={t.studio.tabsLabel} onKeyDown={onKey}>

@@ -30,6 +30,8 @@ export interface PerspectiveTunnelItem {
   /** Category kicker above it (Web, Apps, Documents…). */
   meta: string;
   icon: IconName;
+  /** Rendered object shown large on the card; falls back to the icon. */
+  image?: string;
   tone?: "ember" | "volt" | "violet";
   /** Extra travel time through the corridor, so the card can be read. */
   linger?: number;
@@ -358,7 +360,11 @@ export function PerspectiveTunnel({
                     <div className="tunnel__card-inner">
                       <span className="tunnel__card-glow" />
                       <span className="tunnel__card-glyph">
-                        <Icon name={item.icon} size={112} />
+                        {item.image ? (
+                          <img src={item.image} width={440} height={440} alt="" decoding="async" />
+                        ) : (
+                          <Icon name={item.icon} size={112} />
+                        )}
                       </span>
                       <span className="tunnel__card-top">
                         <span className="tunnel__card-icon">

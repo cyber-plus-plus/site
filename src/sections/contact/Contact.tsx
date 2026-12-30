@@ -6,6 +6,7 @@ import { Eyebrow } from '../../components/Eyebrow'
 import { Icon, type IconName } from '../../components/Icon'
 import { Socials } from '../../components/Socials'
 import { onServiceRequested } from '../../lib/serviceRequest'
+import { Station } from '../../components/station/Station'
 import './contact.css'
 
 const OTHER = '__other'
@@ -132,13 +133,15 @@ export function Contact() {
   return (
     <section id="contact" className="section contact" aria-labelledby="contact-title">
       <div className="contact__aura" aria-hidden="true" />
-      <div className="container">
+      <Station sequence="message" word={t.contact.eyebrow}>
         <header className="section-head contact__head" data-reveal>
           <Eyebrow text={t.contact.eyebrow} />
           <h2 id="contact-title">{t.contact.title}</h2>
           <p className="lead">{t.contact.lead}</p>
         </header>
+      </Station>
 
+      <div className="container">
         <div className="contact__grid">
           <form className="builder" noValidate onSubmit={onSubmit} data-reveal aria-labelledby={`${id}-bt`}>
             <div className="builder__head">

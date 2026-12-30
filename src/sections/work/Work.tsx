@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { useI18n } from '../../i18n/I18nProvider'
 import { visibleProjects, type Project, type ProjectCategory } from '../../config/projects'
 import { Eyebrow } from '../../components/Eyebrow'
+import { Station } from '../../components/station/Station'
 import { WorksWheel, type WorksWheelHandle, type WorksWheelItem } from '../../components/ui/works-wheel'
 import { ProjectPreview } from './ProjectPreview'
 import { ProjectDialog } from './ProjectDialog'
@@ -81,7 +82,7 @@ export function Work() {
 
   return (
     <section id="work" className="section work work--wheel" aria-labelledby="work-title">
-      <div className="container">
+      <Station sequence="devices" word={t.work.eyebrow}>
         <div className="work__head">
           <header className="section-head" data-reveal>
             <Eyebrow text={t.work.eyebrow} />
@@ -100,7 +101,7 @@ export function Work() {
             </div>
           )}
         </div>
-      </div>
+      </Station>
 
       {shown.length === 0 ? (
         <p className="container work__empty">{t.work.empty}</p>

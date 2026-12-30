@@ -1,0 +1,751 @@
+/* ──────────────────────────────────────────────────────────────────────────
+   The Cyber++ world: painted walls, hard window light, one product per room.
+
+   Every room is a "field": it re-scopes the site's existing tokens, so the
+   components inside keep their own CSS and simply pick up the new colours.
+   Loaded last (see main.tsx).
+
+     bone    opening, hero, why      (ink at night)
+     ember   studio                  the logo's C
+     cobalt  work                    the logo's "yber"
+     ink     contact, footer
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* 1% of the small viewport height, as a variable so that browsers without the
+   unit (Chrome < 108, iOS < 15.4) fall back to vh in one place */
+:root {
+  --svh: 1vh;
+}
+@supports (height: 1svh) {
+  :root {
+    --svh: 1svh;
+  }
+}
+
+/* ── ground: day ── */
+:root[data-theme='light'] {
+  --grad-ember-text: linear-gradient(120deg, #c9480a 0%, #b83c07 50%, #9c2f05 100%);
+  --bg: #f0e7d9;
+  --bg-2: #e8dccb;
+  --surface: #fbf6ed;
+  --surface-2: #f6eee1;
+  --surface-3: #eaddca;
+  --line: rgb(58 38 18 / 0.13);
+  --line-2: rgb(58 38 18 / 0.24);
+  --text: #151a27;
+  --text-2: #454550;
+  --text-3: #625e60;
+  --accent: #b23a07;
+  --accent-2: #1244c4;
+  --focus: #b23a07;
+  --shadow-1: 0 1px 2px rgb(70 40 10 / 0.08), 0 14px 30px -16px rgb(70 40 10 / 0.3);
+  --shadow-2: 0 2px 4px rgb(70 40 10 / 0.07), 0 36px 60px -30px rgb(70 40 10 / 0.42);
+  --grid-line: rgb(120 80 40 / 0.06);
+  --glow-orange: rgb(255 176 92 / 0.2);
+  --glow-blue: rgb(255 255 255 / 0.4);
+  --paper: #fffaf1;
+  --header-bg: #fbf6ed;
+
+  --field: var(--bg);
+  --field-hi: #fbf5ea;
+  --field-lo: #d9c8ae;
+  --field-word: #d8571a;
+  --wall-light: 0.9;
+  --ledge-top: #fdf9f1;
+  --ledge-edge: #ddd0bc;
+}
+
+/* ── ground: night ── */
+:root {
+  --bg: #0d1220;
+  --bg-2: #0a0e1a;
+  --surface: #171e31;
+  --surface-2: #1c2438;
+  --surface-3: #253049;
+  --line: rgb(255 236 210 / 0.1);
+  --line-2: rgb(255 236 210 / 0.2);
+  --text: #f7efe3;
+  --text-2: #c3bdb6;
+  --text-3: #9a958f;
+  --shadow-2: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 40px 70px -28px rgb(0 0 0 / 0.8);
+  --grid-line: rgb(255 226 190 / 0.035);
+  --glow-orange: rgb(255 140 50 / 0.12);
+  --glow-blue: rgb(60 110 255 / 0.12);
+  --header-bg: #171e31;
+
+  --field: var(--bg);
+  --field-hi: #1c2540;
+  --field-lo: #070a13;
+  --field-word: #2a3759;
+  --wall-light: 0.16;
+  --ledge-top: #232c47;
+  --ledge-edge: #151b2e;
+}
+
+/* ── ember: the studio ── */
+.studio {
+  --field: #b84815;
+  --field-hi: #d9651f;
+  --field-lo: #832d08;
+  --field-word: #94360c;
+  --bg: #b84815;
+  --bg-2: #b84815;
+  --surface: #a33d0e;
+  --surface-2: #97370c;
+  --surface-3: #86300a;
+  --line: rgb(255 232 205 / 0.2);
+  --line-2: rgb(255 232 205 / 0.36);
+  --text: #fff8ee;
+  --text-2: #fff1e1;
+  --text-3: #ffecd8;
+  --accent: #ffe9bd;
+  --accent-2: #fff0dc;
+  --focus: #fff0dc;
+  --wall-light: 0.3;
+  --shadow-1: 0 1px 0 rgb(255 255 255 / 0.08) inset, 0 18px 34px -18px rgb(70 18 0 / 0.55);
+}
+:root:not([data-theme='light']) .studio {
+  --field: #7c2b0a;
+  --field-hi: #a03c10;
+  --field-lo: #461503;
+  --field-word: #5f1e05;
+  --bg: #7c2b0a;
+  --bg-2: #7c2b0a;
+  --surface: #6a2307;
+  --surface-2: #5e1e05;
+  --surface-3: #521a04;
+  --wall-light: 0.16;
+}
+
+/* ── cobalt: the work ── */
+.work {
+  --field: #1647c9;
+  --field-hi: #2f68ee;
+  --field-lo: #0a2a8c;
+  --field-word: #0f38a8;
+  --bg: #1647c9;
+  --bg-2: #1240b8;
+  --surface: #0f3cb0;
+  --surface-2: #0d369f;
+  --surface-3: #0b2f8d;
+  --line: rgb(226 236 255 / 0.2);
+  --line-2: rgb(226 236 255 / 0.36);
+  --text: #fbf6ec;
+  --text-2: #dfe8ff;
+  --text-3: #c5d5ff;
+  --accent: #ffc566;
+  --accent-2: #d8e4ff;
+  --focus: #ffc566;
+  --glow-orange: rgb(120 165 255 / 0.28);
+  --glow-blue: rgb(255 255 255 / 0.1);
+  --wall-light: 0.24;
+}
+:root:not([data-theme='light']) .work {
+  --field: #0e2f8f;
+  --field-hi: #1c48c0;
+  --field-lo: #061a57;
+  --field-word: #0a2472;
+  --bg: #0e2f8f;
+  --bg-2: #0b287d;
+  --surface: #0b2778;
+  --surface-2: #09216a;
+  --surface-3: #081c5c;
+  --wall-light: 0.13;
+}
+
+/* ── ink: contact and footer, in both themes ── */
+.contact,
+.site-footer {
+  --field: #0f1526;
+  --field-hi: #212c4c;
+  --field-lo: #070a13;
+  --field-word: #253156;
+  --bg: #0f1526;
+  --bg-2: #0a0e1a;
+  --surface: #182036;
+  --surface-2: #1d2740;
+  --surface-3: #263151;
+  --line: rgb(255 236 210 / 0.12);
+  --line-2: rgb(255 236 210 / 0.24);
+  --text: #f7efe3;
+  --text-2: #c9c3bb;
+  --text-3: #a29d97;
+  --accent: #ff9a4a;
+  --accent-2: #7fb0ff;
+  --focus: #ffb21a;
+  --glow-orange: rgb(255 140 50 / 0.12);
+  --glow-blue: rgb(60 110 255 / 0.16);
+  --shadow-1: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 14px 30px -14px rgb(0 0 0 / 0.6);
+  --shadow-2: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 40px 70px -28px rgb(0 0 0 / 0.8);
+  --grid-line: rgb(255 226 190 / 0.03);
+  --wall-light: 0.1;
+  color-scheme: dark;
+}
+:is(.studio, .work, .contact, .site-footer) {
+  color: var(--text);
+}
+
+/* ── neutral islands: product screens and cards keep daylight colours ── */
+.studio :is(.studio-screen, .more-card) {
+  --bg: #f0e7d9;
+  --surface: #fdf9f1;
+  --surface-2: #f5ecde;
+  --surface-3: #eaddca;
+  --line: rgb(58 38 18 / 0.13);
+  --line-2: rgb(58 38 18 / 0.22);
+  --text: #151a27;
+  --text-2: #454550;
+  --text-3: #625e60;
+  --accent: #b23a07;
+  --accent-2: #1244c4;
+  --shadow-2: 0 2px 6px rgb(70 18 0 / 0.18), 0 50px 80px -34px rgb(60 14 0 / 0.75);
+  color: var(--text);
+}
+
+/* ── rooms ── */
+.studio,
+.work,
+.why,
+.contact {
+  padding-top: 0;
+  border-top: 0;
+  /* the pinned scene fills the viewport from its very top, under the header */
+  scroll-margin-top: calc(-1 * (var(--header-h) + env(safe-area-inset-top, 0px) + 0.75rem));
+}
+.studio {
+  padding-bottom: clamp(4rem, 9vw, 8rem);
+  background: var(--field);
+}
+.work {
+  background: var(--field);
+}
+.why {
+  background: var(--field);
+  padding-bottom: clamp(4.5rem, 9vw, 8rem);
+}
+.contact {
+  background: var(--field);
+}
+/* content under a scene: the wall darkens gently, and is flat again at both ends */
+.station + .container {
+  position: relative;
+  isolation: isolate;
+}
+.station + .container::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(50% - 50vw);
+  z-index: -1;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--field-lo) 55%, transparent) 45%, transparent);
+  pointer-events: none;
+}
+:is(.why__aura, .contact__aura) {
+  display: none;
+}
+.why__grid,
+.contact__grid,
+.studio-stage {
+  margin-top: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+/* ── opening ── */
+.tunnel,
+.tunnel__sticky {
+  background: var(--bg);
+}
+.tunnel__bg {
+  background:
+    radial-gradient(120% 90% at 12% 0%, var(--field-hi), transparent 62%),
+    radial-gradient(90% 80% at 100% 100%, var(--field-lo), transparent 70%);
+  opacity: 1;
+}
+.tunnel__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/site/visuals/wall-light.webp') center / cover no-repeat;
+  opacity: var(--wall-light);
+}
+.tunnel__grid {
+  display: none;
+}
+.tunnel__card-inner {
+  --card: #b84815;
+  --card-hi: #d9651f;
+}
+.tunnel__card[data-tone='volt'] .tunnel__card-inner {
+  --card: #1647c9;
+  --card-hi: #2f68ee;
+}
+.tunnel__card[data-tone='violet'] .tunnel__card-inner {
+  --card: #151a27;
+  --card-hi: #2a3759;
+}
+/* doubled class: outranks the light-theme and phone variants */
+:root .tunnel__card .tunnel__card-inner.tunnel__card-inner {
+  border: 0;
+  background: linear-gradient(150deg, var(--card-hi), var(--card) 58%);
+  box-shadow: 0 30px 50px -26px rgb(40 20 6 / 0.65);
+}
+.tunnel__card-glow {
+  display: none;
+}
+:root .tunnel__card .tunnel__card-glyph {
+  display: block;
+  top: 45%;
+  width: 96%;
+}
+@media (max-width: 1023px) {
+  /* small cards: the object replaces the small icon and clears the label */
+  :root .tunnel__card .tunnel__card-glyph {
+    top: 38%;
+    width: 74%;
+  }
+  .tunnel__card-icon {
+    display: none;
+  }
+  .tunnel__card-num {
+    margin-inline-start: auto;
+  }
+}
+.tunnel__card-text strong {
+  color: #fff8ee;
+}
+.tunnel__card-kicker,
+.tunnel__card-num {
+  color: #ffecd8;
+}
+.tunnel__card-icon {
+  color: #fff8ee;
+  background: rgb(255 255 255 / 0.16);
+  box-shadow: none;
+}
+.tunnel__vignette {
+  background: linear-gradient(to bottom, transparent 88%, var(--bg) 100%);
+}
+
+/* ── hero ── */
+.hero {
+  background:
+    /* flat at the top: the opening above fades out to the same colour */
+    linear-gradient(var(--field), transparent 26%),
+    radial-gradient(120% 80% at 8% 12%, var(--field-hi), transparent 60%),
+    radial-gradient(80% 70% at 100% 100%, var(--field-lo), transparent 72%),
+    var(--field);
+}
+.hero__bg::before,
+.hero__bg::after,
+.hero__grid,
+.hero__circuit {
+  display: none;
+}
+.hero-visual__halo {
+  display: none;
+}
+/* The hero is not its own stacking context: falling pieces (z 5) pass in front
+   of the workstation but behind the copy. */
+.hero {
+  --ledge: clamp(3.25rem, 7.5vw, 6.5rem);
+  isolation: auto;
+  /* room for the row of objects that stands on the ledge */
+  padding-bottom: calc(var(--ledge) + clamp(2.75rem, 5vw, 5rem));
+}
+.hero__bg {
+  z-index: 0;
+}
+.hero__layout {
+  position: relative;
+}
+.hero-visual {
+  z-index: 1;
+  container-type: inline-size;
+}
+.hero__copy > * {
+  position: relative;
+  z-index: 6;
+}
+.hero .wall-light {
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(transparent, #000 40%);
+  mask-image: linear-gradient(transparent, #000 40%);
+}
+.hero__word {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1%;
+  text-align: center;
+  font-family: 'Space Grotesk Variable', 'Space Grotesk', sans-serif;
+  font-size: 14vw;
+  font-size: 26.5cqi;
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  color: var(--field-word);
+  user-select: none;
+}
+/* its text sits on top of the giant word: no see-through */
+.lane,
+.lane:hover {
+  background: var(--surface);
+}
+/* the stone ledge between the first room and the studio */
+.hero__ledge {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: var(--ledge);
+  background: linear-gradient(var(--ledge-top) 0 76%, var(--ledge-edge) 76% 100%);
+}
+@media (max-width: 1023px) {
+  .hero__word {
+    bottom: 9%;
+    font-size: 24vw;
+    font-size: 25cqi;
+  }
+}
+/* short landscape phones: two columns, like the desktop */
+@media (max-width: 1023px) and (orientation: landscape) and (max-height: 560px) {
+  .hero__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--sp-5);
+  }
+  .hero__copy > * {
+    grid-column: 1;
+  }
+  .hero-visual {
+    grid-area: 1 / 2 / span 5 / 3;
+    align-self: start;
+    width: calc(100% + var(--gutter));
+    margin-inline: 0 calc(-1 * var(--gutter));
+    margin-block: 0;
+    max-height: none;
+  }
+}
+@media (min-width: 1024px) {
+  .hero__layout {
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  }
+  .hero-visual {
+    width: calc(100% + min(15vw, 15rem));
+    margin-inline-end: calc(-1 * min(8vw, 8rem));
+    margin-inline-start: calc(-1 * min(7vw, 7rem));
+  }
+}
+
+/* ── buttons: ink on bone, cream on the coloured rooms ── */
+.btn-primary {
+  color: #fff6ea;
+  background: #151a27;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.14) inset,
+    0 14px 26px -12px rgb(20 14 8 / 0.6);
+}
+.btn-primary::after {
+  background: linear-gradient(100deg, transparent 30%, rgb(255 178 26 / 0.4) 50%, transparent 70%);
+}
+@media (hover: hover) {
+  .btn-primary:hover {
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.14) inset,
+      0 20px 34px -14px rgb(20 14 8 / 0.7);
+  }
+}
+:root:not([data-theme='light']) :is(.site-header, .hero, .why) .btn-primary,
+.contact .btn-primary,
+.project-dialog .btn-primary {
+  color: var(--on-accent);
+  background: var(--grad-ember);
+}
+.btn-ghost {
+  background: transparent;
+  border-color: var(--line-2);
+}
+
+/* ── header: a floating bar, so the logo always has its own ground ── */
+.site-header.is-scrolled:not(.is-open) {
+  background: transparent;
+  border-bottom-color: transparent;
+}
+.site-header__inner {
+  position: relative;
+}
+.site-header__inner::before {
+  content: '';
+  position: absolute;
+  inset: 0.2rem calc(var(--gutter) - 1rem);
+  z-index: -1;
+  border-radius: 999px;
+  background: var(--header-bg);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 34px -20px rgb(20 12 4 / 0.5);
+  opacity: 0;
+  transition: opacity var(--dur-3) var(--ease-out);
+}
+.site-header.is-scrolled:not(.is-open) .site-header__inner::before {
+  opacity: 1;
+}
+@media (max-width: 560px) {
+  .site-header__inner::before {
+    inset-inline: 0.5rem;
+  }
+}
+
+/* ── studio details ── */
+/* above the mock-up's long shadow, which used to dim the title */
+.studio-detail {
+  position: relative;
+  z-index: 1;
+}
+.studio .eyebrow {
+  color: var(--text);
+}
+.studio-screen__glow {
+  display: none;
+}
+.studio-tab.is-selected {
+  --tab-ink: #151a27;
+}
+@media (max-width: 1023px) {
+  .studio-tab.is-selected {
+    background: #fff6ea;
+  }
+  .studio-tab.is-selected .studio-tab__btn {
+    color: var(--tab-ink);
+  }
+}
+.studio-tab__icon {
+  color: var(--accent-2);
+  background: rgb(255 240 220 / 0.14);
+}
+.studio-tab.is-selected .studio-tab__icon {
+  color: #fff6ea;
+  background: #1647c9;
+}
+.more-card {
+  border-color: transparent;
+  box-shadow: 0 22px 40px -26px rgb(60 14 0 / 0.8);
+}
+.more-card__icon {
+  color: #fff6ea;
+  background: #1647c9;
+}
+
+/* ── work details ── */
+.work .work__head {
+  flex-flow: column nowrap;
+  align-items: stretch;
+  gap: var(--sp-5);
+  margin-bottom: 0;
+}
+.work__sticky > .works-wheel {
+  border-block: 0;
+  background: var(--field);
+}
+/* the brand's ++ painted on the wall behind the wheel */
+.work__sticky > .works-wheel::before {
+  --plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 212 100'%3E%3Cg stroke='%23000' stroke-width='24' stroke-linejoin='round' fill='%23000'%3E%3Cpath d='M46 14h8v32h32v8H54v32h-8V54H14v-8h32zM158 14h8v32h32v8h-32v32h-8V54h-32v-8h32z'/%3E%3C/g%3E%3C/svg%3E") 50% 50% / min(92vw, calc(118 * var(--svh))) no-repeat;
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--field-word);
+  -webkit-mask: var(--plus);
+  mask: var(--plus);
+  pointer-events: none;
+}
+/* the drum's lowest card sinks into the wall instead of being cut off */
+.work__sticky::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  height: 24%;
+  background: linear-gradient(transparent, var(--field) 88%);
+  pointer-events: none;
+}
+/* phones: the filter row scrolls, so its edge fades like the studio chips */
+@media (max-width: 639px) {
+  .work__filters {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--gutter), #000 calc(100% - 2.5rem), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 var(--gutter), #000 calc(100% - 2.5rem), transparent 100%);
+  }
+}
+@media (max-width: 639px) {
+  :root[dir='rtl'] .work__filters {
+    -webkit-mask-image: linear-gradient(-90deg, transparent 0, #000 var(--gutter), #000 calc(100% - 2.5rem), transparent 100%);
+    mask-image: linear-gradient(-90deg, transparent 0, #000 var(--gutter), #000 calc(100% - 2.5rem), transparent 100%);
+  }
+}
+.filter-chip[aria-pressed='true'] {
+  color: #0d2f8f;
+  background: #fbf6ec;
+  border-color: #fbf6ec;
+}
+.works-wheel__face {
+  border-color: rgb(255 255 255 / 0.18);
+  box-shadow: 0 40px 70px -30px rgb(2 10 50 / 0.9);
+}
+
+/* ── why details ── */
+.why-card {
+  background: var(--surface);
+  border-color: transparent;
+  box-shadow: var(--shadow-1);
+}
+/* the icon slot holds a rendered object; its hover motion is unchanged */
+.why-card__top {
+  align-items: flex-start;
+}
+.why-card__icon,
+.why-card:hover .why-card__icon {
+  width: clamp(7rem, 10vw, 9.5rem);
+  height: auto;
+  aspect-ratio: 1;
+  margin: -1.1rem 0 -0.9rem -1.1rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+:root[dir='rtl'] .why-card__icon {
+  margin-inline: -1.1rem 0;
+}
+.process {
+  background: var(--surface);
+  border-color: transparent;
+  box-shadow: var(--shadow-1);
+}
+.process-step {
+  background: var(--bg);
+}
+.process-step__object {
+  position: absolute;
+  inset-block-start: -0.9rem;
+  inset-inline-end: -0.2rem;
+  width: clamp(6.5rem, 9.5vw, 9rem);
+  pointer-events: none;
+}
+.process-step__node {
+  margin-bottom: clamp(2.5rem, 5vw, 4.75rem);
+}
+@media (max-width: 700px) {
+  .process-step__node {
+    margin-bottom: var(--sp-5);
+  }
+}
+
+/* ── contact details ── */
+.builder {
+  scroll-margin-top: 2.5rem; /* clears the floating header, reveal offset included */
+}
+:root .contact .field__error {
+  color: #ff9d90;
+}
+
+/* ── footer ── */
+.site-footer {
+  border-top: 0;
+  padding-bottom: calc(clamp(7.5rem, 13vw, 15rem) + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(var(--field), var(--field-lo) 70%);
+}
+/* where the falling pieces end up */
+.site-footer::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(5.5rem, 11vw, 13rem);
+  background: url('/site/visuals/pile.webp') 50% 100% / cover no-repeat;
+  pointer-events: none;
+}
+@media (max-width: 1023px) {
+  .site-footer::after {
+    background-position: 9% 100%;
+    background-size: auto 100%;
+  }
+}
+.site-footer::before {
+  display: none;
+}
+
+/* ── live 3D layer: falling pieces + pixel walls (three/PiecesScene.ts) ── */
+.pieces {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100vh; /* the large viewport on phones */
+  max-width: none;
+  pointer-events: none;
+}
+/* The wall between two rooms: PiecesScene covers it with turning pixels.
+   Absent on weak devices, where one room simply ends and the next begins. */
+.flip {
+  position: relative;
+  /* Not fully opaque on purpose: Chrome's occlusion culling misjudges the
+     tilted wheel cards above an opaque layer and leaves tiles unpainted. */
+  opacity: 0.999;
+  height: clamp(14rem, calc(40 * var(--svh)), 32rem);
+  /* seen only through the gaps while the pixels turn; flat at the edges */
+  background: linear-gradient(var(--from) 2.5rem, var(--from-lo) 5rem 42%, var(--to-lo) 58% calc(100% - 5rem), var(--to) calc(100% - 2.5rem));
+}
+.studio + .flip {
+  --from: #b84815;
+  --from-lo: #6d2406;
+  --to: #1647c9;
+  --to-lo: #0a2272;
+}
+.work + .flip {
+  --from: #1647c9;
+  --from-lo: #0a2272;
+  --to: #f0e7d9;
+  --to-lo: #8d8172;
+}
+.why + .flip {
+  --from: #f0e7d9;
+  --from-lo: #8d8172;
+  --to: #0f1526;
+  --to-lo: #060912;
+}
+:root:not([data-theme='light']) .studio + .flip {
+  --from: #7c2b0a;
+  --from-lo: #3d1403;
+  --to: #0e2f8f;
+  --to-lo: #061748;
+}
+:root:not([data-theme='light']) .work + .flip {
+  --from: #0e2f8f;
+  --from-lo: #061748;
+  --to: #0d1220;
+  --to-lo: #05070d;
+}
+:root:not([data-theme='light']) .why + .flip {
+  --from: #0d1220;
+  --from-lo: #05070d;
+  --to-lo: #05070d;
+}
+@media (min-width: 1024px) {
+  /* the scene that follows is empty wall at the top: overlap the two */
+  .flip {
+    z-index: 1;
+    height: clamp(16rem, calc(48 * var(--svh)), 32rem);
+    margin-block: -3rem calc(-14 * var(--svh));
+  }
+  .work + .flip {
+    margin-top: 0;
+  }
+}
+/* the room after a pixel wall starts as flat colour, so the two join up */
+.flip + section .station__pin {
+  background:
+    linear-gradient(to top, var(--field), transparent 16%),
+    linear-gradient(to bottom, var(--field) 20%, transparent 52%),
+    linear-gradient(to bottom, transparent 70%, color-mix(in srgb, var(--field-hi) 34%, transparent) 77%, transparent 100%),
+    radial-gradient(90% 80% at 0% 45%, var(--field-hi), transparent 62%),
+    radial-gradient(90% 80% at 100% 100%, var(--field-lo), transparent 70%),
+    var(--field);
+  background-color: var(--field);
+}
+.flip + section .wall-light {
+  -webkit-mask-image: linear-gradient(transparent 20%, #000 50%, #000 68%, transparent 95%);
+  mask-image: linear-gradient(transparent 20%, #000 50%, #000 68%, transparent 95%);
+}

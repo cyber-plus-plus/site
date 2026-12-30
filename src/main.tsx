@@ -14,6 +14,8 @@ import { I18nProvider } from './i18n/I18nProvider'
 import { ThemeProvider } from './theme/ThemeProvider'
 import { missingConfig } from './config/site'
 import App from './App'
+// last on purpose: it re-colours the component styles loaded with App
+import './styles/world.css'
 
 if (import.meta.env.DEV) {
   const missing = missingConfig()

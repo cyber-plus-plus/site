@@ -4,7 +4,7 @@
  *
  * Loaded lazily (dynamic import) only on devices that get live 3D — see
  * src/lib/device.ts. Performance rules applied here:
- *  • one draw-call-light GLB (~3.4k triangles), no shadow maps, no post FX
+ *  • one light GLB (~19k triangles, quantized), one small shadow map, no post FX
  *  • capped pixel ratio per tier; 30 fps cap on mid tier
  *  • the loop stops when the canvas is off-screen / tab hidden, and also
  *    when nothing is moving (reduced motion)
@@ -23,8 +23,8 @@ export interface SceneOptions {
   modelUrl: string
 }
 
-type PartName = 'Desk' | 'Monitor' | 'Keyboard' | 'Mouse' | 'Printer' | 'PrinterPaper' | 'Phone' | 'Plus1' | 'Plus2'
-const PARTS: PartName[] = ['Desk', 'Monitor', 'Keyboard', 'Mouse', 'Printer', 'PrinterPaper', 'Phone', 'Plus1', 'Plus2']
+type PartName = 'Desk' | 'Monitor' | 'Keyboard' | 'Mouse' | 'Printer' | 'PrinterPaper' | 'Phone' | 'Plus1' | 'Plus2' | 'Brace1' | 'Brace2'
+const PARTS: PartName[] = ['Desk', 'Monitor', 'Keyboard', 'Mouse', 'Printer', 'PrinterPaper', 'Phone', 'Plus1', 'Plus2', 'Brace1', 'Brace2']
 
 interface PartState {
   obj: THREE.Object3D
@@ -92,10 +92,15 @@ export class WorkstationScene {
     })
     // Phones get the full 2× pixel ratio (the canvas is small); desktop caps a
     // little lower because its canvas is ~4× the area.
+    // reading shader logs blocks the page until the GPU answers (~0.5 s on phones)
+    this.renderer.debug.checkShaderErrors = import.meta.env.DEV
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, high ? 1.75 : 2))
     this.renderer.outputColorSpace = THREE.SRGBColorSpace
-    this.renderer.toneMapping = THREE.ACESFilmicToneMapping
-    this.renderer.toneMappingExposure = 1.05
+    // Neutral keeps the brand orange and blue true; ACES washes them out
+    this.renderer.toneMapping = THREE.NeutralToneMapping
+    this.renderer.toneMappingExposure = 1
+    this.renderer.shadowMap.enabled = true
+    this.renderer.shadowMap.type = THREE.PCFShadowMap
     this.renderer.setClearColor(0x000000, 0)
 
     if (opts.reducedMotion) this.introT = INTRO_SECONDS
@@ -119,9 +124,16 @@ export class WorkstationScene {
     }
     this.textures.shadow.tex.flipY = true
 
-    const hemi = new THREE.HemisphereLight(0xcfe0ff, 0x221622, 1.1)
-    const key = new THREE.DirectionalLight(0xffffff, 2.4)
-    key.position.set(3, 5, 4)
+    const hemi = new THREE.HemisphereLight(0xfff4e4, 0x5a3a24, 1.1)
+    // same sun as the wall light and the rendered scenes: high, from the left
+    const key = new THREE.DirectionalLight(0xfff0dc, 2.4)
+    key.position.set(-3.4, 5.4, 3.6)
+    key.castShadow = true
+    key.shadow.mapSize.setScalar(high ? 2048 : 1024)
+    key.shadow.radius = 3
+    key.shadow.bias = -0.0006
+    key.shadow.normalBias = 0.012
+    Object.assign(key.shadow.camera, { left: -2.6, right: 2.6, top: 2.6, bottom: -2.6, near: 2, far: 13 })
     const rimA = new THREE.PointLight(0xff7a1a, 14, 9, 2)
     rimA.position.set(-3, 2.2, -1.6)
     const rimB = new THREE.PointLight(0x22b5ff, 12, 9, 2)
@@ -129,15 +141,12 @@ export class WorkstationScene {
     this.lights = { hemi, key, rimA, rimB }
     this.scene.add(hemi, key, rimA, rimB, this.pivot)
 
-    // One-time PMREM bake. Kept subtle on phones: it gives the dark plastics
-    // and the metal desk edge real highlights instead of flat diffuse lighting.
-    if (high) {
-      const pmrem = new THREE.PMREMGenerator(this.renderer)
-      this.envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04)
-      this.scene.environment = this.envTarget.texture
-      this.scene.environmentIntensity = 0.45
-      pmrem.dispose()
-    }
+    // One-time PMREM bake: the aluminium needs a room to reflect.
+    const pmrem = new THREE.PMREMGenerator(this.renderer)
+    this.envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04)
+    this.scene.environment = this.envTarget.texture
+    this.scene.environmentIntensity = 0.6
+    pmrem.dispose()
   }
 
   async load(): Promise<void> {
@@ -157,6 +166,8 @@ export class WorkstationScene {
     root.traverse((o) => {
       const mesh = o as THREE.Mesh
       if (!mesh.isMesh) return
+      mesh.castShadow = true
+      mesh.receiveShadow = true
       const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material]
       const swapped = mats.map((m) => {
         const name = m.name
@@ -205,6 +216,11 @@ export class WorkstationScene {
 
     this.paint()
     this.resize()
+    // compile in the background: the first frame must not stall the scroll
+    await this.renderer.compileAsync(this.scene, this.camera)
+    // without KHR_parallel_shader_compile the wait only happens on first use:
+    // draw one frame now, while the canvas is still transparent
+    if (!this.disposed) this.renderer.render(this.scene, this.camera)
   }
 
   private paint() {
@@ -216,11 +232,12 @@ export class WorkstationScene {
     Object.values(this.textures).forEach(({ tex }) => (tex.needsUpdate = true))
 
     const dark = theme === 'dark'
-    this.deskMaterials.forEach((m) => m.color.set(dark ? 0x121827 : 0xe4e7ee))
-    this.lights.hemi.intensity = dark ? 1.1 : 1.6
-    this.lights.key.intensity = dark ? 2.4 : 2.0
-    this.lights.rimA.intensity = dark ? 14 : 8
-    this.lights.rimB.intensity = dark ? 12 : 7
+    this.deskMaterials.forEach((m) => m.color.set(dark ? 0x27304a : 0xf6efe3))
+    this.lights.hemi.intensity = dark ? 0.5 : 0.75
+    this.lights.key.intensity = dark ? 2 : 2.35
+    this.scene.environmentIntensity = dark ? 0.42 : 0.62
+    this.lights.rimA.intensity = dark ? 14 : 5
+    this.lights.rimB.intensity = dark ? 12 : 3
     this.needsRender = true
   }
 
@@ -344,8 +361,8 @@ export class WorkstationScene {
     // lights swell in as the set assembles
     const glow = easeOut(clamp01(this.introT / 2.4))
     const dark = this.opts.theme === 'dark'
-    this.lights.rimA.intensity = (dark ? 14 : 8) * glow
-    this.lights.rimB.intensity = (dark ? 12 : 7) * glow
+    this.lights.rimA.intensity = (dark ? 14 : 5) * glow
+    this.lights.rimB.intensity = (dark ? 12 : 3) * glow
 
     // screens power on with a quick flicker
     if (this.screenMats.length) {
@@ -400,6 +417,15 @@ export class WorkstationScene {
       s.obj.position.y = s.pos.y + Math.sin(t * 1.4) * 0.05 + p * 0.5 + (1 - intro(1.5, 1)) * 0.5
       s.obj.rotation.y = s.rot.y + Math.sin(t * 0.8) * 0.45 + p * 1.6 + (1 - intro(1.5, 1.4)) * Math.PI * 3
     })
+    // the braces close around the ++ once it has landed, and open again on scroll
+    for (const [name, side] of [['Brace1', -1], ['Brace2', 1]] as const) {
+      set(name, (s) => {
+        s.obj.scale.setScalar(Math.max(0.001, pop(1.8, 0.8)))
+        s.obj.position.x = s.pos.x + side * ((1 - intro(1.8, 1)) * 0.5 + p * 0.3)
+        s.obj.position.y = s.pos.y + Math.sin(t * 1.4 + 0.6) * 0.05 + p * 0.57
+        s.obj.rotation.y = s.rot.y + Math.sin(t * 0.8 + 1) * 0.16
+      })
+    }
     set('Plus2', (s) => {
       const k = pop(1.7, 0.8)
       s.obj.scale.setScalar(Math.max(0.001, k))

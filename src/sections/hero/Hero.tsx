@@ -32,6 +32,8 @@ export function Hero() {
           <circle cx="720" cy="230" r="4" />
           <circle cx="880" cy="530" r="4" />
         </svg>
+        <div className="wall-light" />
+        <div className="hero__ledge" />
       </div>
 
       <div className="container hero__layout">

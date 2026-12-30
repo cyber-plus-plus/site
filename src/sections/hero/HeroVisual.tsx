@@ -3,6 +3,7 @@ import { useI18n } from '../../i18n/I18nProvider'
 import { useTheme } from '../../theme/ThemeProvider'
 import { canUpgrade, detectTier, type Tier } from '../../lib/device'
 import { Icon } from '../../components/Icon'
+import { site } from '../../config/site'
 import { prefersReducedMotion } from '../../lib/motion'
 import type { WorkstationScene } from '../../three/WorkstationScene'
 
@@ -54,6 +55,7 @@ export function HeroVisual({ deferred = false }: { deferred?: boolean }) {
           modelUrl: MODEL_URL,
         })
         sceneRef.current = scene
+        scene.setVisible(false) // no intro time may pass before it is on screen
         await scene.load()
         if (disposed) return // effect cleanup already disposed the scene
         loaded = true
@@ -162,20 +164,26 @@ export function HeroVisual({ deferred = false }: { deferred?: boolean }) {
     // visual empty while the intro could already be running. With the tunnel
     // above, hold the GLB work until the hero is close: nothing of it is
     // visible during the intro, and parsing it early steals frames from the
-    // corridor on phones.
+    // corridor on phones. A visitor who rests on the opening gets it prepared
+    // there instead: starting it blocks the page, which hurts mid-swipe.
     let cancelStart = () => {}
     const schedule = () => {
       const id = window.setTimeout(() => void start(), tier === 'high' ? 60 : 150)
       cancelStart = () => window.clearTimeout(id)
     }
     let near: IntersectionObserver | null = null
+    let calm = 0
     if (deferred) {
+      const begin = () => {
+        near?.disconnect()
+        near = null
+        window.clearTimeout(calm)
+        schedule()
+      }
+      calm = window.setTimeout(() => window.scrollY === 0 && begin(), 1800)
       near = new IntersectionObserver(
         ([entry]) => {
-          if (!entry.isIntersecting) return
-          near?.disconnect()
-          near = null
-          schedule()
+          if (entry.isIntersecting) begin()
         },
         { rootMargin: '45% 0px' },
       )
@@ -186,6 +194,7 @@ export function HeroVisual({ deferred = false }: { deferred?: boolean }) {
 
     return () => {
       disposed = true
+      window.clearTimeout(calm)
       cancelStart()
       near?.disconnect()
       io.disconnect()
@@ -205,6 +214,9 @@ export function HeroVisual({ deferred = false }: { deferred?: boolean }) {
     <div ref={wrap} className={`hero-visual${live ? ' is-live' : ''}${tier === 'low' || failed ? ' show-still' : ''}`} data-tier={tier} tabIndex={-1}>
       <div className="hero-visual__art" role="img" aria-label={t.hero.visualLabel}>
       <div className="hero-visual__halo" aria-hidden="true" />
+      <span className="hero__word" dir="ltr" aria-hidden="true">
+        {site.name}
+      </span>
       <picture className="hero-visual__still" aria-hidden="true">
         <source
           type="image/webp"

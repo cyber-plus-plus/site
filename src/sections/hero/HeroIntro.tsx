@@ -25,6 +25,15 @@ const CARD_IDS = [
   "custom-software",
 ] as const;
 
+/** Blender renders in /public/visuals/objects. */
+const OBJECTS: Record<(typeof CARD_IDS)[number], string> = {
+  websites: "website",
+  ecommerce: "store",
+  "mobile-apps": "mobile",
+  "desktop-apps": "desktop",
+  "custom-software": "software",
+};
+
 const TONES: Record<string, PerspectiveTunnelItem["tone"]> = {
   web: "ember",
   apps: "volt",
@@ -51,6 +60,7 @@ export function HeroIntro() {
           title: pick(service.title),
           meta: category ? pick(category.title) : "",
           icon: service.icon,
+          image: `${import.meta.env.BASE_URL}visuals/objects/${OBJECTS[id]}.webp`,
           tone: TONES[service.category] ?? "ember",
           // The workstation card is the direct link to the hero's 3D set:
           // give it a slower pass so it can actually be read.

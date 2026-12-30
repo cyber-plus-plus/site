@@ -22,7 +22,7 @@ function applyTheme(theme: Theme) {
   const root = document.documentElement
   root.dataset.theme = theme
   root.style.colorScheme = theme
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#070b14' : '#f5f3ee')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0d1220' : '#f0e7d9')
 }
 
 type DocWithVT = Document & {

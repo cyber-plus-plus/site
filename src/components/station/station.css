@@ -1,0 +1,224 @@
+/* A section's opening scene. Colours come from the field tokens in world.css. */
+.station {
+  position: relative;
+  /* the pinned scene plus the scroll distance its product performs over */
+  height: calc(190 * var(--svh));
+}
+.station:not(.is-live) {
+  height: auto;
+}
+.station__pin {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  height: calc(100 * var(--svh));
+  min-height: 36rem;
+  overflow: clip;
+  isolation: isolate;
+  background:
+    /* the floor runs into the flat colour of the content below it */
+    linear-gradient(to top, var(--field), transparent 16%),
+    /* a soft seam where the wall meets the floor */
+    linear-gradient(to bottom, transparent 70%, color-mix(in srgb, var(--field-hi) 34%, transparent) 77%, transparent 100%),
+    radial-gradient(120% 90% at 12% 0%, var(--field-hi), transparent 62%),
+    radial-gradient(90% 80% at 100% 100%, var(--field-lo), transparent 70%),
+    var(--field);
+  /* separate on purpose: browsers without color-mix() drop the line above */
+  background-color: var(--field);
+}
+.station:not(.is-live) .station__pin {
+  position: relative;
+}
+
+/* Hard window light on the wall: white with alpha, so it is one cheap layer. */
+.wall-light {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background: url('/site/visuals/wall-light.webp') center / cover no-repeat;
+  opacity: var(--wall-light);
+  /* gone before the bottom edge, so the scene joins the content below it */
+  -webkit-mask-image: linear-gradient(#000 68%, transparent 95%);
+  mask-image: linear-gradient(#000 68%, transparent 95%);
+}
+:root[dir='rtl'] .wall-light {
+  transform: scaleX(-1);
+}
+
+.station__word {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 11%;
+  z-index: -2;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  user-select: none;
+}
+.station__word span {
+  font-family: 'Space Grotesk Variable', 'Space Grotesk', sans-serif;
+  font-size: min(24vw, calc(204vw / var(--letters)));
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  color: var(--field-word);
+  will-change: transform;
+  transition: translate 900ms var(--ease-out);
+}
+
+.station__art {
+  --art-w: min(66vw, calc(112 * var(--svh)));
+  --art-x: 0vw; /* how far it hangs over the viewport edge (negative) */
+  position: absolute;
+  inset-inline-end: var(--art-x);
+  bottom: 0;
+  z-index: -1;
+  width: var(--art-w);
+  pointer-events: none;
+  transition: translate 900ms var(--ease-out);
+}
+.station__art :is(canvas, img) {
+  width: 100%;
+  height: auto;
+}
+.station--assemble .station__art {
+  bottom: calc(-2 * var(--svh));
+}
+.station--devices .station__art {
+  --art-w: min(70vw, calc(124 * var(--svh)));
+  --art-x: -4vw;
+}
+.station--pad .station__art {
+  --art-w: min(62vw, calc(108 * var(--svh)));
+  --art-x: -1.5vw;
+  bottom: calc(2 * var(--svh));
+}
+.station--message .station__art {
+  --art-w: min(58vw, calc(104 * var(--svh)));
+  --art-x: 1vw;
+  bottom: calc(1 * var(--svh));
+}
+
+/* Ember and cobalt only: the window light falls off behind the copy, because
+   small text needs the plain wall colour there (4.5:1). Sits above the light
+   and below the giant word. */
+:is(.studio, .work) .station__copy::before {
+  content: '';
+  position: absolute;
+  z-index: -3;
+  background: radial-gradient(closest-side, var(--field) 52%, color-mix(in srgb, var(--field) 55%, transparent) 76%, transparent);
+  pointer-events: none;
+}
+/* Two ranges that never overlap: the build compiles logical offsets into
+   selectors of different weight, so overriding one with another is unsafe. */
+@media (min-width: 1024px) {
+  :is(.studio, .work) .station__copy::before {
+    inset-block: 4% 12%;
+    inset-inline: -14vw 46vw;
+  }
+}
+/* defaults for the rule below; each scene overrides them */
+.station__copy > * {
+  --art-w: min(66vw, calc(112 * var(--svh)));
+  --art-x: 0vw;
+}
+/* The copy ends where the product begins, at every width: viewport minus the
+   product minus the page margin (the frames have ~7% of air on the left). */
+.station .station__copy > * {
+  max-width: clamp(19rem, calc(100vw - var(--art-x) - var(--art-w) * 0.94 - max(var(--gutter), (100vw - var(--container)) / 2) - 1.5rem), 36rem);
+}
+.station--devices .station__copy > * {
+  --art-w: min(70vw, calc(124 * var(--svh)));
+  --art-x: -4vw;
+}
+.station--pad .station__copy > * {
+  --art-w: min(62vw, calc(108 * var(--svh)));
+  --art-x: -1.5vw;
+}
+.station--message .station__copy > * {
+  --art-w: min(58vw, calc(104 * var(--svh)));
+  --art-x: 1vw;
+}
+.station__copy .section-head {
+  margin-bottom: 0;
+}
+
+/* ── tablets and phones: copy on top, product below ── */
+@media (max-width: 1023px) {
+  .station {
+    height: calc(165 * var(--svh));
+  }
+  .station__pin {
+    align-items: start;
+    min-height: 34rem;
+    padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + clamp(1.25rem, calc(5 * var(--svh)), 3rem));
+  }
+  .station .station__copy > * {
+    max-width: 38rem;
+  }
+  :is(.studio, .work) .station__copy::before {
+    inset-block: -16% 38%;
+    inset-inline: -40vw;
+  }
+  .station__word {
+    bottom: 26%;
+  }
+  .station__word span {
+    font-size: min(42vw, calc(250vw / var(--letters)));
+  }
+}
+/* Upright screens: the product gets the space the copy leaves, never more, so
+   long text on a small phone makes it smaller instead of covering the words. */
+@media (max-width: 1023px) and (orientation: portrait), (max-width: 1023px) and (min-height: 561px) {
+  .station__pin {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .station__copy {
+    grid-area: 1 / 1;
+  }
+  .station .station__art {
+    --art-w: min(122vw, calc(66 * var(--svh)));
+    --art-x: 0px;
+    position: relative;
+    grid-area: 2 / 1;
+    place-self: stretch center;
+    bottom: 0;
+    margin-block: -1rem calc(3 * var(--svh)); /* the frames have some air at the top */
+  }
+  .station--devices .station__art {
+    --art-w: min(120vw, calc(74 * var(--svh)));
+  }
+  .station--pad .station__art {
+    --art-w: min(108vw, calc(68 * var(--svh)));
+  }
+  .station__art :is(canvas, img) {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: contain;
+    object-position: 50% 100%;
+  }
+}
+/* short landscape phones: copy on one side, product on the other, no giant word
+   (there is no free wall left for it) */
+@media (max-width: 1023px) and (orientation: landscape) and (max-height: 560px) {
+  .station__pin {
+    min-height: 22rem;
+    padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 0.75rem);
+  }
+  .station .station__copy > * {
+    max-width: 44vw;
+  }
+  .station__word {
+    display: none;
+  }
+  .station .station__art {
+    --art-w: min(50vw, calc(92 * var(--svh)));
+    --art-x: 0px;
+    bottom: 0;
+  }
+}
